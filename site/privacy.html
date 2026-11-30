@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>Come trattiamo i dati · Arkavvento</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Come trattiamo i dati</h1>
+      <p>Quali dati usa Arkavvento e cosa si vede nella classifica pubblica.</p>
+      <nav aria-label="Sezioni">
+        <a href="./index.html">← Calendario</a><a href="./profilo.html">Profilo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap privacy-layout">
+    <section class="panel" aria-labelledby="privacy-data">
+      <h2 id="privacy-data">Dati utilizzati e finalità</h2>
+      <ul>
+        <li><strong>Account e accesso.</strong> Usiamo il nickname e la password per farti accedere al profilo. Nel database non conserviamo in chiaro né la password né il token di sessione. Non chiediamo nome reale, email o numero di telefono.</li>
+        <li><strong>Puzzle e profilo.</strong> Il server riceve le risposte e le azioni di gioco per verificare i risultati e, quando necessario, conserva lo stato temporaneo dei puzzle, anche se giochi senza account. Se giochi con un profilo, i punti vengono associati al tuo account. Se salvi il personaggio nel profilo, ne conserviamo l’aspetto per fartelo ritrovare anche su altri dispositivi.</li>
+        <li><strong>Sicurezza.</strong> Usiamo l’indirizzo IP per limitare i tentativi di registrazione e di accesso.</li>
+      </ul>
+      <p>L’account è facoltativo per giocare, ma serve per registrare i punti e salvare il personaggio nel profilo.</p>
+    </section>
+    <section class="panel" aria-labelledby="privacy-leaderboard">
+      <h2 id="privacy-leaderboard">Classifica pubblica</h2>
+      <p>Chiunque può consultare la <a href="./classifica.html">classifica</a> senza accedere. Per i profili mostrati sono visibili nickname, punteggio e posizione, anche a zero punti. Se hai salvato un avatar nel profilo, viene mostrato anche il suo volto, non i dettagli del corpo. Scegli un nickname di fantasia, evitando nomi reali o altri dati identificativi.</p>
+    </section>
+    <section class="panel" aria-labelledby="privacy-browser">
+      <h2 id="privacy-browser">Dati salvati nel browser</h2>
+      <p>Salviamo nel browser i dati di sessione usati dai puzzle. Se accedi, il browser conserva anche il token che ti mantiene connesso, non la password. Se salvi un personaggio come ospite, resta nel browser su cui l’hai creato.</p>
+      <p>Per chiudere la sessione dell’account, usa <strong>Esci</strong> nel profilo. Per rimuovere anche i dati salvati localmente, puoi cancellare i dati del sito dalle impostazioni del browser.</p>
+    </section>
+    <section class="panel" aria-labelledby="privacy-providers">
+      <h2 id="privacy-providers">Fornitori e conservazione</h2>
+      <p>Nella versione pubblica, GitHub Pages ospita le pagine e Cloudflare Workers gestisce l’API; i dati del gioco e dei profili sono conservati in Cloudflare D1.</p>
+      <p>Le sessioni dell’account sono valide al massimo 30 giorni e lo stato temporaneo dei puzzle conservato dal server scade dopo 12 ore. Queste sono scadenze di validità, non tempi di cancellazione: i record scaduti possono restare nel database fino alla pulizia. Uscire dal profilo non elimina l’account, l’avatar o i punti.</p>
+    </section>
+    <section class="panel" aria-labelledby="privacy-rights">
+      <h2 id="privacy-rights">I tuoi diritti</h2>
+      <p>Puoi chiedere al titolare l’accesso, la rettifica, la cancellazione o la limitazione del trattamento dei dati che ti riguardano e, nei casi previsti, opporti al trattamento o chiedere la portabilità. Puoi anche presentare un reclamo all’autorità di controllo competente, come il <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a> in Italia.</p>
+    </section>
+  </main>
+  <footer class="wrap">Arkavvento · Il calendario dei puzzle.</footer>
+</body>
+</html>

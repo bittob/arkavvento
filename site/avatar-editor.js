@@ -42,7 +42,7 @@ export function setupAvatarEditor({ api, onExpired }) {
     retry.hidden = true;
     save.textContent = session ? 'Salva personaggio' : 'Salva su questo browser';
     help.textContent = session
-      ? 'Il personaggio salvato è disponibile sugli altri dispositivi. In classifica si vede solo il volto, accanto al nickname.'
+      ? 'Il personaggio salvato è disponibile sugli altri dispositivi. Chiunque può vedere il volto, ma non il corpo, accanto al nickname nella classifica pubblica.'
       : 'Puoi salvare il personaggio su questo browser senza account. In classifica compaiono solo i volti salvati nel profilo.';
     if (!session) {
       show(guest ?? defaultAvatar);

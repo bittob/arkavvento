@@ -37,7 +37,7 @@
         <form id="register-form" class="fields" method="post">
           <label for="new-nickname">Nickname pubblico</label>
           <input id="new-nickname" name="nickname" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_\-]{3,20}" aria-describedby="nickname-help" autocomplete="username">
-          <small id="nickname-help">3–20 caratteri: lettere, numeri, trattini o underscore. Scegli un nome di fantasia.</small>
+          <small id="nickname-help">3–20 caratteri: lettere, numeri, trattini o underscore. Scegli un nome di fantasia. La classifica è pubblica: chiunque può vedere nickname, punteggio e posizione dei profili mostrati, oltre al volto dell’avatar se lo salvi nel profilo. <a href="./privacy.html">Come trattiamo i dati</a>.</small>
           <label for="new-password">Scegli una password</label>
           <input id="new-password" name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" aria-describedby="password-help">
           <small id="password-help">Usa almeno 8 caratteri. Conserva la password: senza email non possiamo recuperarla.</small>
@@ -65,6 +65,6 @@
       <p id="account-status" role="status"></p>
     </section>
   </main>
-  <footer class="wrap">Arkavvento · Il calendario dei puzzle.</footer>
+  <footer class="wrap">Arkavvento · <a href="./privacy.html">Come trattiamo i dati</a></footer>
 </body>
 </html>
