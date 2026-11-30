@@ -1,0 +1,127 @@
+.briscola-hero { padding-block: 1.15rem 1rem; }
+.briscola-hero h1 { font-size: clamp(2.15rem, 5.3vw, 3.55rem); }
+.briscola-hero nav { margin-top: .35rem; }
+.briscola-page { padding-block: .85rem 2rem; }
+.briscola-status { margin: 0 0 .6rem; min-height: 1.55em; font-weight: 690; }
+.briscola-intro { max-width: 46rem; border-top: .25rem solid var(--fir); }
+.briscola-prologue {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 20vw, 9rem); align-items: center;
+  gap: clamp(.55rem, 2.4vw, 1.15rem); margin-block: 1rem; padding: .85rem clamp(.55rem, 3vw, 1rem);
+  border-left: .2rem solid var(--brand); background: #f6f0e2;
+}
+#briscola-story { grid-column: 1; grid-row: 1; }
+#briscola-story p { margin: 0; }
+#briscola-story p + p { margin-top: .7rem; }
+.briscola-melia-photo { grid-column: 2; grid-row: 1; margin: 0; border: 1px solid #c9b691; border-radius: .55rem; overflow: hidden; background: radial-gradient(ellipse at 48% 35%, #fff7e7, #e5d1aa 85%); }
+.briscola-melia-photo img { display: block; width: 100%; height: auto; }
+.briscola-melia-photo figcaption { padding: .22rem; background: #e5eee4; color: #234f39; text-align: center; font-size: .77rem; font-weight: 750; }
+@media (max-width: 29rem) {
+  .briscola-prologue { display: flow-root; font-size: .92rem; }
+  .briscola-melia-photo { float: right; width: clamp(4.6rem, 21vw, 5.75rem); margin: 0 0 .5rem .65rem; }
+  #briscola-story p + p { clear: right; }
+}
+.briscola-table {
+  --table-card: clamp(2.15rem, 6.4vw, 3.15rem);
+  position: relative; isolation: isolate; height: clamp(31.5rem, 48vw, 33rem);
+  border: clamp(.38rem, 1.4vw, .95rem) solid #483127; border-radius: 21% / 23%;
+  background: radial-gradient(ellipse at 50% 45%, #327955, #164a35 82%); color: #fffaea;
+  box-shadow: 0 .33rem 0 #2c1d17, 0 .75rem 1rem #2e242337, inset 0 0 2.65rem #091f1aab;
+}
+.briscola-table::before {
+  content: ''; position: absolute; z-index: -1; inset: clamp(.3rem, 1vw, .6rem); border: 1px solid #d3b77b73;
+  border-radius: 20% / 22%; background: repeating-linear-gradient(125deg, #081f1612 0 1px, transparent 1px 4px); pointer-events: none;
+}
+.briscola-scores { display: flex; width: max-content; max-width: 95%; gap: .35rem; position: absolute; top: .8rem; left: 50%; transform: translateX(-50%); margin: 0; }
+.briscola-scores > div { display: flex; align-items: center; gap: clamp(.3rem, 1vw, .65rem); padding: .24rem .6rem; border: 1px solid #f3d29870; border-radius: .5rem; background: #123229; white-space: nowrap; }
+.briscola-scores > div + div { background: #652731; }
+.briscola-scores dt { font-size: clamp(.7rem, 2.5vw, .9rem); font-weight: 650; }
+.briscola-scores dd { margin: 0; font-size: clamp(1.02rem, 4vw, 1.35rem); line-height: 1.2; font-weight: 810; font-variant-numeric: tabular-nums; color: #ffe6ac; }
+.briscola-seat { position: absolute; display: grid; justify-items: center; align-content: start; text-align: center; line-height: 1.13; min-width: 0; }
+.briscola-seat b { font-size: clamp(.7rem, 2.4vw, 1rem); }
+.briscola-seat small { color: #ecdfb7; font-size: clamp(.56rem, 1.8vw, .75rem); margin-top: .12rem; }
+.briscola-chip { display: grid; place-items: center; width: clamp(2rem, 5.5vw, 3.5rem); height: auto; aspect-ratio: 1; margin-bottom: .22rem; border: 2px solid #e4bf79; border-radius: 50%; background: radial-gradient(circle, #fff0c9, #aa8254); box-shadow: 0 .15rem .3rem #00150ca0; }
+.briscola-chip-abi { background: radial-gradient(circle, #b8505a, #682730); }
+.briscola-seat-livio { top: 3.3rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: clamp(.4rem, 1.5vw, .85rem); white-space: nowrap; }
+.briscola-seat-livio .briscola-hand { flex: 0 0 auto; flex-wrap: nowrap; }
+.briscola-partner-card { display: grid; justify-items: center; }
+.briscola-partner-card .briscola-card { width: var(--table-card); opacity: .86; }
+.briscola-partner-card .briscola-suit-label { margin-top: .13rem; color: #fff1cf; font-size: .63rem; line-height: 1; font-weight: 650; }
+.briscola-seat-you { position: absolute; bottom: .76rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: clamp(.35rem, 1.4vw, .85rem); padding: .37rem .57rem; border: 1px solid #edce9161; border-radius: .65rem; background: #12392cd9; white-space: nowrap; }
+.briscola-seat-label { display: grid; justify-items: center; line-height: 1.08; }
+.briscola-seat-label .briscola-chip { width: clamp(2.15rem, 4.4vw, 2.95rem); }
+.briscola-seat-label small, #briscola-hand-title { font-size: .64rem; color: #f2dda7; }
+#briscola-hand-title { margin: 0 0 .3rem; text-align: center; text-transform: uppercase; letter-spacing: .09em; font-family: inherit; }
+#briscola-hand { min-height: clamp(4rem, 8vw, 5.55rem); min-width: clamp(9.8rem, 22vw, 12.3rem); }
+#briscola-hand .briscola-card { width: clamp(3rem, 7.25vw, 3.85rem); }
+.briscola-seat-abi, .briscola-seat-zio { top: 56%; transform: translateY(-50%); width: clamp(3.05rem, 16%, 8rem); }
+.briscola-seat-abi { left: 3%; }
+.briscola-seat-zio { right: 3%; }
+.briscola-backs { margin-top: .34rem; display: flex; gap: .13rem; min-height: .8rem; }
+.briscola-backs i { width: clamp(.39rem, 1.65vw, .7rem); aspect-ratio: .71; align-self: start; border: 1px solid #ebcf94; border-radius: .11rem; background: repeating-linear-gradient(35deg, #8d2937 0 2px, #a23b45 2px 4px); }
+.briscola-zio-hand { display: flex; align-items: center; justify-content: center; gap: .27rem; margin-top: .4rem; }
+.briscola-zio-hand .briscola-backs { margin: 0; }
+#briscola-zio-known:empty { display: none; }
+#briscola-zio-known .briscola-card { width: clamp(1.8rem, 5vw, 2.65rem); outline: 1px solid #f2cd7f; outline-offset: 1px; }
+.briscola-trick { position: absolute; inset: 0; pointer-events: none; }
+.trick-slot { position: absolute; width: var(--table-card); aspect-ratio: 100 / 145; top: 52%; left: 50%; transform: translate(-50%, -50%); border: 1px dashed #f9e9b355; border-radius: .34rem; background: #123d2b38; }
+.trick-slot[data-seat='0'] { margin-top: calc(var(--table-card) * 1.4); }
+.trick-slot[data-seat='1'] { margin-left: calc(var(--table-card) * -1.51); }
+.trick-slot[data-seat='2'] { margin-top: calc(var(--table-card) * -1.55); }
+.trick-slot[data-seat='3'] { margin-left: calc(var(--table-card) * 1.51); }
+.trick-slot .briscola-card { width: 100%; animation: briscola-deal 170ms ease-out; }
+.trick-slot.is-winner { outline: 2px solid #ffe6a2; outline-offset: 2px; }
+@keyframes briscola-deal { from { opacity: 0; transform: translateY(.3rem); } }
+.briscola-box {
+  position: absolute; top: 52%; left: 50%; transform: translate(-50%, -48%);
+  width: clamp(2.95rem, 9.4vw, 5.6rem); aspect-ratio: 1.42; padding: .12rem; display: grid; place-items: center;
+  background: linear-gradient(150deg, #df554c, #a8222f 72%); border: 1px solid #f1876a;
+  border-bottom: .28rem solid #6e1524; border-radius: .32rem; box-shadow: 0 .36rem .65rem #072718c2;
+}
+.briscola-box:hover, .briscola-box:focus-visible { background: #d64844; transform: translate(-50%, -53%); }
+.briscola-box:focus-visible, .briscola-card:focus-visible { outline: 3px solid #ffd58a; outline-offset: 3px; }
+.briscola-box img { position: relative; width: 76%; height: auto; filter: drop-shadow(0 1px 1px #590c18b0); }
+.ticket-paper { position: absolute; width: 57%; height: 43%; top: -18%; left: 18%; transform: rotate(-18deg); z-index: -1; border-radius: .12rem; border: 1px solid #c9a56a; background: repeating-linear-gradient(#fff1cd 0 5px, #ead2a4 5px 6px); box-shadow: 0 1px 2px #36231c61; }
+.ticket-paper:nth-child(2) { width: 48%; transform: rotate(15deg); left: 46%; top: -14%; }
+.briscola-review { display: flex; justify-content: center; margin-top: .9rem; }
+.briscola-review button { min-height: 2.75rem; }
+.briscola-below { position: relative; margin-top: 1rem; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: 'pool . help'; gap: .75rem; align-items: start; }
+@media (min-width: 57rem) {
+  .briscola-pool { margin-top: -7.9rem; }
+  #briscola-pool { columns: 2; }
+}
+.briscola-pool { grid-area: pool; border-top: .25rem solid var(--fir); }
+.briscola-help { grid-area: help; }
+.briscola-help summary { cursor: pointer; color: var(--fir); font-weight: 750; }
+.briscola-below :is(h2, summary) { font-size: 1.13rem; }
+.briscola-trump { margin-bottom: .25rem; }
+#briscola-pool { margin: .5rem 0 0; padding-left: 1.05rem; font-size: .86rem; }
+#briscola-pool li { break-inside: avoid; }
+.briscola-hand { display: flex; justify-content: center; gap: .32rem; flex-wrap: wrap; }
+.briscola-card { display: block; width: clamp(3.15rem, 10vw, 4.65rem); max-width: 100%; aspect-ratio: 100 / 145; padding: 0; border: 0; border-radius: .34rem; background: none; box-shadow: 0 .15rem .22rem #141c1760; }
+.briscola-card svg { display: block; width: 100%; height: 100%; }
+button.briscola-card:not(:disabled):hover { background: none; transform: translateY(-.3rem); }
+button.briscola-card:disabled { opacity: .78; }
+#briscola-result.has-victory-photo { width: min(37rem, calc(100% - 2rem)); }
+.briscola-victory { margin: 0; padding: 0; }
+.briscola-victory-photo {
+  display: grid; place-items: center;
+  width: 100%; aspect-ratio: 900 / 560; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #477b54, #123b2e 86%);
+  background-image: repeating-conic-gradient(from 13deg at 50% 50%, transparent 0 12deg, #f4d59016 13deg 14deg, transparent 15deg 29deg),
+    radial-gradient(ellipse at 50% 38%, #528762, #13392b 88%);
+}
+.briscola-victory-photo :is(img, canvas) { display: block; width: 100%; height: auto; }
+#briscola-victory-status { margin: 0; padding: .75rem; color: #fff4cf; text-align: center; font-weight: 700; }
+.briscola-victory figcaption { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: .3rem clamp(.9rem, 5vw, 2.7rem); background: #133b2f; color: #ffe8b2; border-block: 1px solid #a88b4e; font-size: .77rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; }
+.briscola-ticket-copy blockquote { margin: 0; padding: .9rem 1rem; border-left: .2rem solid #c78863; background: #fcf0d5; font: 1.08rem/1.55 Georgia, serif; }
+@media (max-width: 56.99rem) {
+  .briscola-below { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'pool help'; }
+}
+@media (max-width: 29rem) {
+  .briscola-table { height: 27rem; border-radius: 16% / 13%; }
+  .briscola-table::before { border-radius: 15% / 12%; }
+  .briscola-seat-abi { left: 1.5%; }
+  .briscola-seat-zio { right: 1.5%; }
+  .briscola-below { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'pool' 'help'; }
+}
+@media (prefers-reduced-motion: reduce) { .trick-slot .briscola-card { animation: none; } }

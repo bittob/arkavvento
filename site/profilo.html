@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>Il tuo profilo · Arkavvento</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./profile.js"></script>
+</head>
+<body>
+  <header class="hero profile-hero">
+    <div class="wrap">
+      <span class="tag wordmark" aria-hidden="true">Arkavvent<img src="./assets/logo-arkavvento.png" width="466" height="466" alt=""></span>
+      <h1>Il tuo profilo<span aria-hidden="true">✦</span></h1>
+      <p>Crea il personaggio per il primo puzzle e ritrova i tuoi punti.</p>
+      <nav aria-label="Sezioni">
+        <a href="./index.html">← Calendario</a><a href="./classifica.html">Classifica</a><a href="#personaggio">Personaggio</a><a href="#account">Account</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap profile-layout">
+    <section id="personaggio" class="panel avatar-panel" aria-labelledby="avatar-title">
+      <p class="eyebrow">Atelier del calendario</p>
+      <h2 id="avatar-title">Crea il tuo personaggio</h2>
+      <p>Scegli un corpo stick e personalizza il volto del tuo personaggio 3D.</p>
+      <div id="avatar-workbench"></div>
+      <noscript><p>Attiva JavaScript per usare l’editor.</p></noscript>
+    </section>
+    <section id="account" class="panel" aria-labelledby="account-title">
+      <p class="eyebrow">Area giocatore</p>
+      <h2 id="account-title">Account e punti</h2>
+      <div id="guest">
+        <p>Accedi per salvare il personaggio e i punteggi nel tuo profilo. Non servono email né telefono.</p>
+        <form id="register-form" class="fields" method="post">
+          <label for="new-nickname">Nickname pubblico</label>
+          <input id="new-nickname" name="nickname" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_\-]{3,20}" aria-describedby="nickname-help" autocomplete="username">
+          <small id="nickname-help">3–20 caratteri: lettere, numeri, trattini o underscore. Scegli un nome di fantasia.</small>
+          <label for="new-password">Scegli una password</label>
+          <input id="new-password" name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" aria-describedby="password-help">
+          <small id="password-help">Usa almeno 8 caratteri. Conserva la password: senza email non possiamo recuperarla.</small>
+          <label for="confirm-password">Conferma la password</label>
+          <input id="confirm-password" name="confirmation" type="password" required maxlength="128" autocomplete="new-password">
+          <button>Crea profilo</button>
+        </form>
+        <details id="login-details">
+          <summary>Ho già un profilo</summary>
+          <form id="login-form" class="fields" method="post">
+            <label for="existing-nickname">Nickname</label>
+            <input id="existing-nickname" name="nickname" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_\-]{3,20}" autocomplete="username">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" required maxlength="128" autocomplete="current-password" aria-describedby="login-password-help">
+            <small id="login-password-help">Hai un vecchio codice segreto? Puoi usarlo qui al posto della password.</small>
+            <button>Accedi</button>
+          </form>
+        </details>
+      </div>
+      <div id="member" hidden>
+        <p id="profile-name" class="profile-name"></p>
+        <p id="profile-stats"></p>
+        <button type="button" class="secondary" id="logout">Esci</button>
+      </div>
+      <p id="account-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="wrap">Arkavvento · Il calendario dei puzzle.</footer>
+</body>
+</html>

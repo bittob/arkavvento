@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>L’ultima mano di briscola · Arkavvento</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./game-result.css">
+  <link rel="stylesheet" href="./briscola.css">
+  <script type="module" src="./briscola-page.js"></script>
+</head>
+<body>
+  <header class="hero profile-hero briscola-hero">
+    <div class="wrap">
+      <span class="tag">Puzzle 02</span>
+      <h1>L’ultima mano di briscola<span aria-hidden="true">✦</span></h1>
+      <nav aria-label="Sezioni"><a href="./index.html">Calendario</a><a href="./classifica.html">Classifica</a><a href="./profilo.html">Profilo</a></nav>
+    </div>
+  </header>
+  <main class="wrap briscola-page">
+    <p id="briscola-status" class="briscola-status" role="status">Caricamento del prologo…</p>
+    <button type="button" id="briscola-reload" hidden>Riprova</button>
+    <noscript><p>Attiva JavaScript per giocare a briscola.</p></noscript>
+    <section id="briscola-intro" class="panel briscola-intro" aria-labelledby="briscola-intro-title" hidden>
+      <p class="eyebrow">Prologo</p>
+      <h2 id="briscola-intro-title">Il Torneo di Natale</h2>
+      <div class="briscola-prologue">
+        <figure class="briscola-melia-photo">
+          <img src="./assets/briscola-melia.png" alt="Ritratto del Mii di Melia" width="256" height="256">
+          <figcaption>Melia</figcaption>
+        </figure>
+        <div id="briscola-story"></div>
+      </div>
+      <button type="button" id="briscola-start">Siediti al tavolo</button>
+    </section>
+    <section id="briscola-game" aria-label="Partita di briscola" hidden>
+      <section class="briscola-table" aria-label="Tavolo di briscola">
+        <dl class="briscola-scores" aria-label="Punteggio della partita">
+          <div><dt>Team Melia</dt><dd id="briscola-score-melia">42</dd></div>
+          <div><dt>Team Abi</dt><dd id="briscola-score-abi">44</dd></div>
+        </dl>
+        <div class="briscola-seat briscola-seat-livio">
+          <div class="briscola-seat-label">
+            <img class="briscola-chip" src="./assets/briscola-livio.png" alt="" width="256" height="256">
+            <b>Livio</b><small>Il tuo compagno</small>
+          </div>
+          <div id="briscola-partner" class="briscola-hand" role="group" aria-label="Carte di Livio"></div>
+        </div>
+        <div class="briscola-seat briscola-seat-abi">
+          <img class="briscola-chip briscola-chip-abi" src="./assets/briscola-abi.png" alt="" width="256" height="256">
+          <b>Abicocca</b><small>Team Abi</small>
+          <div id="briscola-abi-cards" class="briscola-backs"></div>
+        </div>
+        <div class="briscola-seat briscola-seat-zio">
+          <img class="briscola-chip briscola-chip-abi" src="./assets/briscola-zio.png" alt="" width="256" height="256">
+          <b>Zio Sciortino</b><small>Team Abi</small>
+          <div class="briscola-zio-hand">
+            <div id="briscola-zio-known"></div>
+            <div id="briscola-zio-cards" class="briscola-backs"></div>
+          </div>
+        </div>
+        <section class="briscola-seat-you" aria-labelledby="briscola-hand-title">
+          <div class="briscola-seat-label">
+            <img class="briscola-chip" src="./assets/briscola-melia.png" alt="" width="256" height="256">
+            <b>Tu</b><small>Team Melia</small>
+          </div>
+          <div>
+            <h2 id="briscola-hand-title">Le tue carte</h2>
+            <div id="briscola-hand" class="briscola-hand"></div>
+          </div>
+        </section>
+        <div class="briscola-trick" aria-label="Carte giocate in questa presa" role="group">
+          <div class="trick-slot" data-seat="0"></div><div class="trick-slot" data-seat="1"></div>
+          <div class="trick-slot" data-seat="2"></div><div class="trick-slot" data-seat="3"></div>
+        </div>
+        <button type="button" id="briscola-box" class="briscola-box" aria-label="Pesca un bigliettino dalla scatola rossa" aria-haspopup="dialog">
+          <span class="ticket-paper" aria-hidden="true"></span>
+          <span class="ticket-paper" aria-hidden="true"></span>
+          <img src="./assets/logo-arkavvento.png" alt="" width="60" height="60">
+        </button>
+      </section>
+      <div id="briscola-review" class="briscola-review" hidden>
+        <button type="button" id="briscola-next">Prossimo turno</button>
+      </div>
+      <div class="briscola-below">
+        <aside class="briscola-pool panel" aria-labelledby="briscola-pool-title">
+          <p class="eyebrow">Indizi</p>
+          <h2 id="briscola-pool-title">Carte possibili degli avversari</h2>
+          <p class="briscola-trump">Briscola: <strong>denara</strong></p>
+          <ul id="briscola-pool"></ul>
+          <p id="briscola-pool-empty" hidden>Nessuna carta sconosciuta rimasta.</p>
+        </aside>
+        <details class="briscola-help panel">
+          <summary>Come si gioca</summary>
+          <p>Scegli una delle tue carte. Puoi giocare qualsiasi seme. La denara batte gli altri semi; se non viene giocata nessuna denara, vince la carta più forte del seme di apertura. Premi <strong>Prossimo turno</strong> dopo aver visto le quattro carte. Chi vince una presa apre la successiva.</p>
+          <p>Dalla più forte alla più debole: asso, 3, re, donna, fante, 7, 6, 5, 4, 2. L’asso vale 11 punti, il 3 ne vale 10, il re 4, la donna 3 e il fante 2. Se il Team Melia chiude in vantaggio, hai risolto il puzzle.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <dialog id="briscola-ticket" class="game-result" aria-labelledby="briscola-ticket-title">
+    <div class="game-result-top"><p class="eyebrow">Dalla scatola rossa</p><h2 id="briscola-ticket-title">Il bigliettino</h2></div>
+    <div class="game-result-body briscola-ticket-copy">
+      <blockquote id="briscola-question"></blockquote>
+      <p id="briscola-bonus" class="feedback" role="status"></p>
+      <button type="button" id="briscola-ticket-close">Torna al tavolo</button>
+    </div>
+  </dialog>
+  <dialog id="briscola-result" class="game-result" aria-labelledby="briscola-result-title" aria-describedby="briscola-final-score">
+    <div class="game-result-top"><p id="briscola-result-kicker" class="eyebrow">Fine partita</p><h2 id="briscola-result-title"></h2></div>
+    <figure id="briscola-victory" class="briscola-victory" hidden>
+      <div class="briscola-victory-photo">
+        <p id="briscola-victory-status" role="status">Preparazione della foto…</p>
+        <img id="briscola-victory-fallback" data-src="./assets/briscola-victory.png" alt="Melia, un Mii predefinito e Livio sollevano la coppa con il logo di Arkavvento." width="900" height="560" hidden>
+        <canvas id="briscola-victory-canvas" width="900" height="560" role="img" aria-label="Melia, il tuo Mii e Livio sollevano la coppa con il logo di Arkavvento." hidden></canvas>
+      </div>
+      <figcaption><span>Melia</span><span>Tu</span><span>Livio</span></figcaption>
+    </figure>
+    <div class="game-result-body">
+      <p id="briscola-final-score"></p>
+      <p id="briscola-final-points" class="feedback" role="status"></p>
+      <div class="game-result-actions">
+        <a id="briscola-calendar" class="game-result-primary" href="./index.html?puzzle=dic-04" hidden>Torna al calendario</a>
+        <button type="button" id="briscola-restart" hidden>Ricomincia</button>
+      </div>
+    </div>
+  </dialog>
+  <footer class="wrap">Arkavvento · Il calendario dei puzzle.</footer>
+</body>
+</html>

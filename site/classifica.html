@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>Classifica · Arkavvento</title>
+  <link rel="icon" href="./assets/logo-arkavvento.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./leaderboard.js"></script>
+</head>
+<body>
+  <header class="hero profile-hero">
+    <div class="wrap home-heading">
+      <h1 id="leaderboard-title">Classifica</h1>
+      <nav class="site-nav" aria-label="Sezioni">
+        <a href="./index.html">← Calendario</a><a href="./profilo.html">Profilo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap leaderboard-layout">
+    <section id="classifica" class="panel leaderboard-panel" aria-labelledby="leaderboard-title">
+      <p class="board-account"><a id="board-profile" href="./profilo.html#account">Accedi o crea un profilo</a><span id="board-points"> per salvare i tuoi punti.</span></p>
+      <p id="leaderboard-status" role="status">Caricamento della classifica…</p>
+      <table id="leaderboard-table" aria-labelledby="leaderboard-title" hidden>
+        <thead><tr><th scope="col"><span class="sr-only">Posizione</span>#</th><th scope="col">Nickname</th><th scope="col">Punti</th></tr></thead>
+        <tbody id="leaderboard-rows"></tbody>
+      </table>
+      <p class="scoring-rules">Il primo a risolvere un puzzle guadagna 1000 punti di base. Per chi arriva dopo, il punteggio cala a scatti di 5 minuti, fino a 100 punti nelle ultime 4 ore. Quando si apre il prossimo puzzle, quello precedente resta giocabile senza punti.</p>
+    </section>
+  </main>
+  <footer class="wrap">Arkavvento · Il calendario dei puzzle.</footer>
+</body>
+</html>

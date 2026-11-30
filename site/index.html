@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>Arkavvento · Il calendario dei puzzle</title>
+  <link rel="icon" href="./assets/logo-arkavvento.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="hero home-hero">
+    <div class="wrap home-heading">
+      <div>
+        <h1 class="wordmark" aria-label="Arkavvento">Arkavvent<img src="./assets/logo-arkavvento.png" width="466" height="466" alt=""></h1>
+        <p>Nove puzzle da scoprire, dal 1º al 25 dicembre. Le nuove caselle si aprono alle 9:00, ora italiana.</p>
+      </div>
+      <nav class="site-nav" aria-label="Sezioni">
+        <a href="./classifica.html">Classifica</a><a href="./profilo.html">Profilo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap calendar-layout">
+    <nav class="panel calendar-panel" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Calendario</h2>
+      <ol id="calendar-days" class="calendar-days"></ol>
+      <noscript><p>Attiva JavaScript per scegliere una casella.</p></noscript>
+    </nav>
+    <section id="puzzle" class="puzzle-area" aria-label="Puzzle selezionato">
+      <p class="panel puzzle-status" id="puzzle-status" role="status">Caricamento dei puzzle…</p>
+      <div id="puzzle-list" class="puzzle-list"></div>
+    </section>
+  </main>
+  <footer class="wrap">Arkavvento · Gli orari sono indicati nel fuso italiano.</footer>
+  <template id="calendar-slot">
+    <li>
+      <a class="calendar-tile" hidden><strong class="slot-date"></strong><span class="slot-status"></span></a>
+      <div class="calendar-tile calendar-locked">
+        <strong class="slot-date"></strong><span class="slot-status"><span aria-hidden="true">🎁</span> Ancora da svelare</span>
+      </div>
+    </li>
+  </template>
+  <template id="puzzle-card">
+    <article class="panel card puzzle-card" hidden>
+      <div class="card-top"><p class="eyebrow opens-at"></p><span class="badge"></span></div>
+      <h2 tabindex="-1"></h2>
+      <div class="puzzle-summary">
+        <p class="prompt"></p>
+        <figure class="maggi-photo puzzle-portrait" hidden>
+          <img data-src="./assets/maggi.png" width="512" height="512" alt="Ritratto del Mii di Maggi">
+        </figure>
+      </div>
+      <p class="puzzle-countdown" role="timer" hidden><span class="countdown-label">Tempo per fare punti</span><strong class="countdown-value"></strong></p>
+      <p class="scoring-note"></p>
+      <form class="answer-form">
+        <label>La tua risposta <input name="answer" required maxlength="200" autocomplete="off"></label>
+        <button>Verifica</button>
+      </form>
+      <p class="feedback" role="status"></p>
+      <a class="puzzle-play" href="./labirinto.html" hidden>Entra nel labirinto →</a>
+    </article>
+  </template>
+</body>
+</html>

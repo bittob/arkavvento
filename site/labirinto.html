@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>Il labirinto · Arkavvento</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./labyrinth.css">
+  <link rel="stylesheet" href="./game-result.css">
+  <script type="module" src="./labyrinth-page.js"></script>
+</head>
+<body>
+  <header class="hero profile-hero">
+    <div class="wrap">
+      <span class="tag" id="maze-tag">Puzzle 01</span>
+      <h1>Il labirinto<span aria-hidden="true">✦</span></h1>
+      <nav aria-label="Sezioni"><a href="./index.html">Calendario</a><a href="./classifica.html">Classifica</a><a href="./profilo.html">Profilo</a></nav>
+    </div>
+  </header>
+  <main class="wrap maze-page">
+    <section id="maze-intro" class="panel maze-intro" aria-labelledby="maze-intro-title">
+      <p class="eyebrow">Prologo</p>
+      <h2 id="maze-intro-title">Prima di entrare</h2>
+      <div id="maze-story" hidden>
+        <p></p>
+        <figure class="maggi-photo">
+          <img src="./assets/maggi.png" width="512" height="512" alt="Ritratto del Mii di Maggi" loading="lazy">
+          <figcaption>Maggi</figcaption>
+        </figure>
+      </div>
+      <p>Raggiungi la palestra con una torcia e una mappa che ricorda i tuoi passi. <span id="maze-score-note">Accedi per salvare il tuo risultato in classifica.</span></p>
+      <p id="maze-random-note" hidden>In modalità casuale, il tracciato cambia a ogni partita.</p>
+      <button type="button" id="maze-start" disabled>Entra nel labirinto</button>
+      <p id="maze-project-note" hidden>Stai per giocare sul tracciato salvato nell’Officina dei Mii.</p>
+      <p id="maze-load-status" class="feedback" role="status"></p>
+      <noscript><p>Attiva JavaScript per giocare al labirinto.</p></noscript>
+    </section>
+    <section id="maze-game" class="maze-layout" aria-label="Labirinto giocabile" hidden>
+      <aside class="panel magic-map" aria-labelledby="maze-map-title">
+        <p class="eyebrow">Il tuo percorso</p>
+        <h2 id="maze-map-title">Mappa magica</h2>
+        <p>Ricorda i passaggi che hai percorso e i Mii che hai visto alla luce della torcia.</p>
+        <svg id="maze-map" role="img" aria-labelledby="maze-map-image-title">
+          <title id="maze-map-image-title">Percorso esplorato e posizione dei Mii avvistati</title>
+          <path id="maze-trail"></path>
+          <g id="maze-map-miis"></g>
+          <circle id="maze-map-entry" r=".33"></circle>
+          <circle id="maze-map-player" r=".24"></circle>
+        </svg>
+        <div class="maze-legend">
+          <span><i class="legend-entry" aria-hidden="true"></i> Ingresso</span>
+          <span><i class="legend-player" aria-hidden="true"></i> Tu</span>
+        </div>
+      </aside>
+      <div class="maze-play">
+        <div class="maze-stage">
+          <canvas id="maze-view" tabindex="0" aria-label="Vista 3D del labirinto" aria-describedby="maze-controls-help"></canvas>
+          <div class="maze-stage-label" aria-hidden="true"><span>✦</span> Luce della torcia</div>
+          <div id="maze-encounter" class="maze-encounter" hidden>
+            <canvas class="maze-encounter-art" aria-hidden="true"></canvas>
+            <section class="maze-reveal" role="dialog" aria-modal="true" aria-labelledby="maze-reveal-name" aria-describedby="maze-reveal-kicker maze-reveal-help" hidden>
+              <svg class="maze-reveal-pattern" aria-hidden="true" focusable="false">
+                <defs>
+                  <pattern id="maze-reveal-logos" width="154" height="126" patternUnits="userSpaceOnUse">
+                    <image href="./assets/logo-arkavvento.png" x="12" y="10" width="44" height="44" />
+                    <image href="./assets/logo-arkavvento.png" x="89" y="73" width="44" height="44" />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#maze-reveal-logos)" />
+              </svg>
+              <div class="maze-reveal-copy">
+                <p class="maze-reveal-kicker" id="maze-reveal-kicker">Nuovo incontro</p>
+                <h2 id="maze-reveal-name"></h2>
+                <p class="maze-reveal-banner">Ti sbarra il passaggio!</p>
+              </div>
+              <div class="maze-reveal-portrait" aria-hidden="true">
+                <canvas class="maze-reveal-model" width="480" height="580" hidden></canvas>
+              </div>
+              <div class="maze-reveal-actions">
+                <button type="button" id="maze-reveal-close">Continua <span aria-hidden="true">→</span></button>
+                <span id="maze-reveal-help">Invio, Esc o clic per continuare</span>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="panel maze-hud">
+          <div class="maze-hud-copy">
+            <p id="maze-status" class="feedback" role="status">Raggiungi la palestra.</p>
+            <p id="maze-avatar-note" class="maze-note" hidden></p>
+            <p id="maze-controls-help" class="maze-note">Usa le frecce, WASD o i pulsanti per muoverti.</p>
+            <button type="button" class="secondary" id="maze-show-result" hidden>Mostra il risultato</button>
+            <button type="button" class="secondary" id="maze-restart">Ricomincia il labirinto</button>
+          </div>
+          <div id="maze-directions" class="maze-directions" role="group" aria-label="Comandi di movimento">
+            <button type="button" data-dir="north" aria-label="Sali">↑</button>
+            <button type="button" data-dir="west" aria-label="Vai a sinistra">←</button>
+            <button type="button" data-dir="south" aria-label="Scendi">↓</button>
+            <button type="button" data-dir="east" aria-label="Vai a destra">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="maze-result" class="game-result" aria-labelledby="maze-result-title" aria-describedby="maze-result-summary">
+    <div class="game-result-top"><p class="eyebrow">Labirinto completato</p><h2 id="maze-result-title">Complimenti, hai vinto!</h2></div>
+    <div class="game-result-body">
+      <p id="maze-result-summary">Hai raggiunto la palestra!</p>
+      <p id="maze-score-status" class="feedback" role="status"></p>
+      <div class="game-result-actions">
+        <a class="game-result-primary" href="./index.html?puzzle=dic-01">Torna al calendario</a>
+        <button type="button" class="secondary" id="maze-retry-score" hidden>Riprova a salvare</button>
+        <button type="button" class="secondary" id="maze-close-result">Rivedi il labirinto</button>
+      </div>
+    </div>
+  </dialog>
+  <footer class="wrap">Arkavvento · Il calendario dei puzzle.</footer>
+</body>
+</html>
