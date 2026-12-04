@@ -1,7 +1,8 @@
 export const calendarDays = Object.freeze([1, 4, 7, 10, 13, 16, 19, 22, 25]);
 export const mazePuzzleId = 'dic-01';
 export const briscolaPuzzleId = 'dic-04';
-const nativeDays = new Map([[mazePuzzleId, 1], [briscolaPuzzleId, 4]]);
+export const arkinatorPuzzleId = 'dic-07';
+const nativeDays = new Map([[mazePuzzleId, 1], [briscolaPuzzleId, 4], [arkinatorPuzzleId, 7]]);
 const demoDays = new Map([['demo-stella', 1], ['demo-neve', 4]]);
 const romeDate = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'numeric', timeZone: 'Europe/Rome' });
 

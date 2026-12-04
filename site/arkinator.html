@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://arkavvento-api.arkavvento.workers.dev http://127.0.0.1:8787; style-src 'self'; img-src 'self' data:; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>Puzzle del 7 dicembre · Arkavvento</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./game-result.css">
+  <link rel="stylesheet" href="./arkinator.css">
+  <script type="module" src="./arkinator-page.js"></script>
+</head>
+<body class="ark-page">
+  <header class="hero profile-hero ark-header">
+    <div class="wrap">
+      <span class="tag">Puzzle 03</span>
+      <h1><span id="ark-title" class="ark-page-title">Puzzle del 7 dicembre</span><span aria-hidden="true">✦</span></h1>
+      <nav aria-label="Sezioni"><a href="./index.html">Calendario</a><a href="./classifica.html">Classifica</a><a href="./profilo.html">Profilo</a></nav>
+    </div>
+  </header>
+  <main class="wrap ark-main">
+    <p id="ark-status" class="ark-status" role="status">Caricamento del prologo…</p>
+    <button type="button" id="ark-reload" hidden>Riprova</button>
+    <section class="panel ark-intro" id="ark-prologue" aria-labelledby="ark-prologue-title" hidden>
+      <p class="eyebrow">Prologo</p>
+      <h2 id="ark-prologue-title"></h2>
+      <div class="ark-prologue-story">
+        <figure class="maggi-photo ark-prologue-portrait">
+          <div class="ark-portrait-crop"><img id="ark-intro-portrait" width="640" height="880" alt=""></div>
+          <figcaption id="ark-host"></figcaption>
+        </figure>
+        <p id="ark-introduction"></p>
+      </div>
+      <button type="button" id="ark-start">Vai all’indovinello</button>
+    </section>
+    <section class="ark-stage" id="ark-stage" aria-labelledby="ark-game-title" hidden>
+      <div class="ark-figure">
+        <div class="ark-aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="ark-genie" id="ark-genie" type="button" aria-haspopup="dialog" aria-label="Parla con il genio">
+          <img id="ark-portrait" width="640" height="880" alt="">
+        </button>
+      </div>
+      <section class="ark-card">
+        <p class="ark-kicker">07 dicembre <span aria-hidden="true">✦</span> Puzzle 03</p>
+        <h2 id="ark-game-title" tabindex="-1"></h2>
+        <div class="ark-divider" aria-hidden="true">✧</div>
+        <p id="ark-question" class="ark-question"></p>
+        <form id="ark-answer-form">
+          <label for="ark-answer">La tua risposta</label>
+          <input id="ark-answer" name="answer" type="text" autocomplete="off" spellcheck="false" maxlength="200" required aria-describedby="ark-feedback">
+          <button type="submit" id="ark-submit">Rispondi <span aria-hidden="true">→</span></button>
+          <p id="ark-feedback" class="feedback" role="status"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+  <dialog id="ark-talk" class="game-result" aria-labelledby="ark-talk-title">
+    <div class="game-result-top"><p class="eyebrow">A tu per tu con il genio</p><h2 id="ark-talk-title"></h2></div>
+    <div class="game-result-body">
+      <div aria-live="polite" aria-atomic="true">
+        <blockquote id="ark-remark"></blockquote>
+        <p id="ark-bonus" class="feedback"></p>
+      </div>
+      <form method="dialog"><button type="submit" autofocus>Continua</button></form>
+    </div>
+  </dialog>
+  <dialog id="ark-win" class="game-result" aria-labelledby="ark-win-title" aria-describedby="ark-points">
+    <div class="game-result-top"><p class="eyebrow">Risposta esatta ✦</p><h2 id="ark-win-title">Hai risolto il puzzle!</h2></div>
+    <div class="game-result-body ark-win-body">
+      <figure class="ark-comic">
+        <p id="ark-comic-progress" role="status"></p>
+        <canvas id="ark-comic" width="660" height="910" role="img" aria-label="Tavola a fumetti personalizzata con il tuo Mii." hidden></canvas>
+      </figure>
+      <div class="ark-win-copy">
+        <p id="ark-points" class="feedback"></p>
+        <div class="game-result-actions">
+          <a class="game-result-primary" href="./index.html?puzzle=dic-07">Torna al calendario</a>
+          <form method="dialog"><button class="secondary" type="submit">Resta qui</button></form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <footer class="wrap ark-footer"><a href="./privacy.html">Come trattiamo i dati</a></footer>
+</body>
+</html>

@@ -23,11 +23,15 @@ function addPuzzle(puzzle) {
   card.dataset.puzzleId = puzzle.id;
   const maze = puzzle.kind === 'maze';
   const briscola = puzzle.kind === 'briscola';
-  form.hidden = maze || briscola;
+  const arkinator = puzzle.kind === 'arkinator';
+  form.hidden = maze || briscola || arkinator;
   const play = card.querySelector('.puzzle-play');
-  play.hidden = !maze && !briscola;
+  play.hidden = !form.hidden;
   if (briscola) {
     play.href = './briscola.html';
+    play.textContent = 'Leggi il prologo →';
+  } else if (arkinator) {
+    play.href = './arkinator.html';
     play.textContent = 'Leggi il prologo →';
   }
   if (maze) {
