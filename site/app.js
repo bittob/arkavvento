@@ -1,5 +1,6 @@
 import { $, api, getSession, message, putText, storeSession } from './client.js';
 import { calendarDays, formatCountdown, indexPublishedPuzzles, isPuzzleActive, selectPuzzle } from './calendar.js';
+import { isLocalDev } from './config.js';
 
 const date = new Intl.DateTimeFormat('it-IT', {
   day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome',
@@ -16,6 +17,10 @@ const tiles = calendarDays.map(day => {
 });
 let calendar;
 
+function localPrologue(puzzle) {
+  return isLocalDev && puzzle.preview && /^\.\/[a-z]+\.html$/.test(puzzle.previewPage) ? puzzle.previewPage : '';
+}
+
 function addPuzzle(puzzle) {
   const card = $('puzzle-card').content.firstElementChild.cloneNode(true);
   const form = card.querySelector('form');
@@ -24,7 +29,9 @@ function addPuzzle(puzzle) {
   const maze = puzzle.kind === 'maze';
   const briscola = puzzle.kind === 'briscola';
   const arkinator = puzzle.kind === 'arkinator';
-  form.hidden = maze || briscola || arkinator;
+  const mosaic = puzzle.kind === 'mosaic';
+  const previewPage = localPrologue(puzzle);
+  form.hidden = maze || briscola || arkinator || mosaic || Boolean(previewPage);
   const play = card.querySelector('.puzzle-play');
   play.hidden = !form.hidden;
   if (briscola) {
@@ -32,6 +39,9 @@ function addPuzzle(puzzle) {
     play.textContent = 'Leggi il prologo →';
   } else if (arkinator) {
     play.href = './arkinator.html';
+    play.textContent = 'Leggi il prologo →';
+  } else if (mosaic || previewPage) {
+    play.href = mosaic ? './mosaico.html' : previewPage;
     play.textContent = 'Leggi il prologo →';
   }
   if (maze) {
@@ -104,12 +114,13 @@ function renderCalendar({ focus = false } = {}) {
     if (card.hidden) continue;
     const badge = card.querySelector('.badge');
     const deadline = puzzle.scoringUntil;
-    putText(badge, active ? `Fino a ${puzzle.points} punti base` : 'Allenamento');
-    badge.classList.toggle('active', active);
+    const practicePreview = (puzzle.kind === 'mosaic' && puzzle.preview) || Boolean(localPrologue(puzzle));
+    putText(badge, practicePreview ? 'Anteprima locale' : active ? `Fino a ${puzzle.points} punti base` : 'Allenamento');
+    badge.classList.toggle('active', active && !practicePreview);
     const countdown = card.querySelector('.puzzle-countdown');
-    countdown.hidden = !active;
-    if (active) putText(countdown.querySelector('.countdown-value'), formatCountdown(deadline - now));
-    const note = active
+    countdown.hidden = !active || practicePreview;
+    if (!countdown.hidden) putText(countdown.querySelector('.countdown-value'), formatCountdown(deadline - now));
+    const note = practicePreview ? 'La prova non assegna punti.' : active
       ? `Scadenza punti: ${date.format(deadline)}. Accedi per salvare il risultato.`
       : 'Puoi ancora giocare: la finestra per fare punti è chiusa.';
     putText(card.querySelector('.scoring-note'), note);

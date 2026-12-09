@@ -1,0 +1,83 @@
+.mosaic-page { background: radial-gradient(ellipse at 42% 25%, #f8f3ee 10%, #ecdfca 100%); }
+.mosaic-page .hero nav { margin-top: .9rem; }
+.mosaic-main { max-width: 62rem; min-height: 21rem; padding-block: clamp(1.05rem, 3vw, 2rem); }
+.mosaic-preview {
+  width: fit-content; margin: 0 0 .85rem; padding: .2rem .65rem;
+  border: 1px solid #d5ba95; border-radius: 100vw; background: #f9edd7;
+  color: #654624; font-size: .79rem; font-weight: 680;
+}
+.mosaic-prologue {
+  display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr);
+  max-width: 47rem; gap: clamp(.85rem, 3.2vw, 1.65rem);
+  border-top: .27rem solid var(--fir); padding-block: clamp(1rem, 3vw, 1.65rem);
+}
+.mosaic-prologue h2, .mosaic-help h2 { color: var(--pine); }
+.mosaic-prologue p:not(.eyebrow), .mosaic-help p:not(.eyebrow), .mosaic-tools p { margin-block: .6rem .8rem; }
+.mosaic-prologue .feedback:empty, .mosaic-tools .feedback:empty { margin: 0; }
+.mosaic-commission { width: clamp(4.5rem, 20vw, 8.25rem); }
+.mosaic-emblem { display: grid; place-items: center; aspect-ratio: 1; background: #244e40; color: #f3d9a8; }
+.mosaic-emblem svg { width: 66%; height: auto; }
+.mosaic-stage { display: grid; gap: .75rem; scroll-margin-top: .8rem; }
+.mosaic-help { display: flex; align-items: center; gap: .75rem; border-top: .27rem solid var(--fir); padding-block: .75rem; }
+.mosaic-host {
+  display: block; width: clamp(2.9rem, 12vw, 4.1rem); height: auto; align-self: flex-start;
+  border: 1px solid #d5ba95; border-radius: .4rem; background: #fae9cf;
+}
+.mosaic-help p:not(.eyebrow) { margin-bottom: 0; }
+.mosaic-workspace {
+  display: grid; grid-template-areas: 'frame reference'; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: clamp(.7rem, 2.5vw, 1.3rem); align-items: start;
+}
+.mosaic-reference {
+  grid-area: reference; position: sticky; top: .45rem; z-index: 3;
+  padding: .6rem; margin: 0; border-top: .23rem solid var(--fir);
+  box-shadow: 0 .25rem .6rem #693b291c;
+}
+.mosaic-reference .mosaic-image { border: 1px solid #67463c; border-radius: .25rem; }
+.mosaic-tools { padding-block: .7rem; }
+.mosaic-tools p:last-child { margin-bottom: 0; }
+.mosaic-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.mosaic-actions button { min-height: 2.75rem; padding-inline: .62rem; font-size: .92rem; }
+.mosaic-actions button:disabled { cursor: default; }
+.mosaic-count { color: var(--fir); font-weight: 700; font-variant-numeric: tabular-nums; }
+.mosaic-frame {
+  grid-area: frame; width: 100%; justify-self: center;
+  background: linear-gradient(130deg, #efd3a7, #a77753 55%, #c69568);
+  border: 2px solid #714c36; border-radius: .6rem;
+  padding: clamp(.4rem, 1.5vw, .75rem); box-shadow: inset 0 0 0 .15rem #efcf97, 0 .6rem 1.3rem #693b2929;
+}
+.mosaic-board {
+  display: grid; border: 1px solid #4b372a; background: #403328;
+  aspect-ratio: var(--image-ratio, 1);
+  grid-template: repeat(var(--rows, 5), minmax(0, 1fr)) / repeat(var(--columns, 6), minmax(0, 1fr));
+}
+.mosaic-board .mosaic-tile {
+  justify-self: stretch; position: relative; min-width: 0; min-height: 0; padding: 0;
+  border: 0; border-radius: 0; background-color: #3b4e45; background-repeat: no-repeat;
+  background-image: var(--mosaic-image); background-size: var(--scale);
+  box-shadow: inset 0 0 0 1px #221b19b3, inset 0 0 0 2px #fff3d933;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.mosaic-tile[aria-pressed="true"] { z-index: 1; box-shadow: inset 0 0 0 .2rem #fff4bf, inset 0 0 0 .35rem #26342b; }
+.mosaic-tile:focus-visible { z-index: 2; outline: .15rem dashed #fff; outline-offset: -.5rem; }
+.mosaic-image { display: block; width: 100%; height: auto; }
+.mosaic-frame .mosaic-image { border: 1px solid #4b372a; }
+.mosaic-footer { padding-block: .9rem 2rem; }
+.mosaic-footer a { color: var(--fir); }
+@media (max-width: 690px) {
+  .mosaic-workspace { display: block; }
+  .mosaic-reference { display: flex; align-items: center; justify-content: center; gap: .65rem; margin-bottom: .65rem; }
+  .mosaic-reference figcaption { margin: 0; }
+  .mosaic-reference .mosaic-image { width: min(73%, 18rem); }
+  .mosaic-tile { scroll-margin-top: 12rem; }
+}
+@media (max-width: 460px) {
+  .mosaic-help { display: block; position: relative; }
+  .mosaic-host { position: absolute; inset: .45rem .85rem auto auto; width: 1.6rem; }
+  .mosaic-help .eyebrow { padding-right: 1.9rem; }
+}
+@media (max-width: 395px) {
+  .mosaic-prologue { align-items: start; }
+  .mosaic-prologue h2 { font-size: 1.55rem; }
+  .mosaic-help h2 { font-size: 1.65rem; }
+}

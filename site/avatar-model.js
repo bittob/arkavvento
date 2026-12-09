@@ -192,6 +192,7 @@ const cuts = {
   spiky: { front: .74, back: -.22, wave: .044, mass: .083, cant: -.11, grain: .011 },
   tousled: { front: .52, back: -.48, wave: .113, mass: .121, cant: -.16 },
   softCrop: { front: .67, back: -.39, wave: .022, mass: .105, cant: -.06, softSweep: true, grain: .009 },
+  curtainCrop: { front: .62, back: -.48, wave: .039, mass: .145, cant: .07, centerPart: true, grain: .018 },
   longMens: { front: .83, back: -1.03, wave: .027, mass: .135, drape: .90 },
   longFlow: { front: .63, back: -1.10, wave: .052, mass: .172, drape: .94 },
   longLayers: { front: .60, back: -1.06, wave: .048, mass: .164, cant: -.30, drape: .87 },
@@ -574,6 +575,18 @@ function buildHair(head, skull, appearance, hair, hairShade, compact) {
     }
     lock(hair, -.47,.53,.64,.35,.16,.22,.40);
     lock(hair, .25,.53,.64,.43,.16,.19,-.36);
+  } else if (appearance.hair === 'curtainCrop' && !compact) {
+    // Two uneven curtains with curved tips, plus short temple locks. Leave a slit
+    // of forehead in the middle rather than laying a single fringe across it.
+    const curtains = [
+      [[-.11,.991,.445,.152,.081],[-.24,.878,.651,.225,.124],[-.33,.723,.829,.189,.112],[-.31,.550,.871,.142,.093],[-.39,.395,.866,.089,.059],[-.48,.327,.82,.006,.008]],
+      [[-.36,1.00,.290,.153,.092],[-.55,.875,.526,.21,.128],[-.63,.713,.691,.195,.134],[-.65,.549,.745,.148,.098],[-.73,.421,.721,.086,.055],[-.86,.34,.622,.005,.007]],
+      [[.089,1.002,.437,.145,.081],[.23,.90,.646,.211,.116],[.365,.738,.811,.198,.122],[.371,.587,.864,.147,.097],[.446,.446,.844,.104,.057],[.575,.388,.79,.006,.006]],
+      [[.365,1.017,.232,.168,.093],[.57,.899,.425,.228,.125],[.731,.762,.579,.21,.131],[.790,.60,.665,.162,.116],[.858,.48,.612,.103,.071],[.997,.435,.469,.006,.008]],
+      [[-.54,.94,-.20,.22,.10],[-.88,.75,.05,.22,.14],[-1.02,.52,.24,.135,.145],[-1.04,.23,.31,.095,.102],[-1.02,.04,.32,.009,.009]],
+      [[.61,.93,-.31,.24,.12],[.92,.72,-.03,.22,.16],[1.06,.47,.16,.122,.128],[1.04,.16,.25,.081,.099],[1.00,.045,.27,.008,.009]],
+    ];
+    for (const [i, points] of curtains.entries()) ribbon(i === 1 || i === 4 ? hairShade : hair, points);
   } else if (['longMens', 'longFlow', 'longLayers'].includes(appearance.hair)) {
     const swept = appearance.hair === 'longMens';
     const layered = appearance.hair === 'longLayers';

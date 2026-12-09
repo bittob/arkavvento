@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.workers.dev http://127.0.0.1:8787; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#CE3936">
+  <title>Puzzle del 10 dicembre · Arkavvento</title>
+  <link rel="icon" href="./assets/logo-arkavvento.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./game-result.css">
+  <link rel="stylesheet" href="./mosaico.css">
+  <script type="module" src="./mosaico-page.js"></script>
+</head>
+<body class="mosaic-page">
+  <header class="hero profile-hero">
+    <div class="wrap">
+      <span class="tag">Puzzle 04 · 10 dicembre</span>
+      <h1 id="mosaic-title">Puzzle del 10 dicembre</h1>
+      <nav aria-label="Sezioni"><a href="./index.html">Calendario</a><a href="./classifica.html">Classifica</a><a href="./profilo.html">Profilo</a></nav>
+    </div>
+  </header>
+  <main class="wrap mosaic-main">
+    <p id="mosaic-status" role="status">Caricamento del prologo…</p>
+    <button id="mosaic-reload" type="button" hidden>Riprova</button>
+    <p id="mosaic-preview" class="mosaic-preview" hidden>Anteprima locale · senza punti</p>
+    <section class="panel mosaic-prologue" id="mosaic-prologue" aria-labelledby="mosaic-prologue-title" hidden>
+      <figure class="maggi-photo mosaic-commission">
+        <div class="mosaic-emblem" id="mosaic-emblem" aria-hidden="true">
+          <svg width="76" height="68" viewBox="0 0 76 68" fill="none"><path d="M6 24 38 7l32 17H6Zm8 34h48M8 63h60M19 30v23m13-23v23m12-23v23m13-23v23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <img id="mosaic-portrait" alt="Ritratto del Mii di Poggio" width="420" height="420" hidden>
+        <figcaption>Poggio</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Prologo</p>
+        <h2 id="mosaic-prologue-title"></h2>
+        <p id="mosaic-intro"></p>
+        <button id="mosaic-start" type="button">Entra nel tempio <span aria-hidden="true">→</span></button>
+        <p id="mosaic-start-status" class="feedback" role="status"></p>
+      </div>
+    </section>
+    <section class="mosaic-stage" id="mosaic-stage" aria-labelledby="mosaic-stage-title" hidden>
+      <div class="panel mosaic-help">
+        <img id="mosaic-host" class="mosaic-host" alt="" width="420" height="420" hidden>
+        <div>
+          <p class="eyebrow">Laboratorio del tempio</p>
+          <h2 id="mosaic-stage-title" tabindex="-1">Ricomponi il mosaico</h2>
+          <p id="mosaic-rules"></p>
+        </div>
+      </div>
+      <div class="mosaic-workspace">
+        <figure class="panel mosaic-reference">
+          <figcaption class="eyebrow">Modello</figcaption>
+          <img id="mosaic-reference-image" class="mosaic-image" alt="">
+        </figure>
+        <div class="mosaic-frame">
+          <div id="mosaic-board" class="mosaic-board" role="group" aria-label="Tessere del mosaico" aria-describedby="mosaic-rules"></div>
+          <img id="mosaic-finished" class="mosaic-image" alt="" hidden>
+        </div>
+      </div>
+      <div class="panel mosaic-tools">
+        <div class="mosaic-actions">
+          <button type="button" id="mosaic-undo" class="secondary" disabled>Annulla</button>
+          <button type="button" id="mosaic-reset" class="secondary" disabled>Ricomincia</button>
+        </div>
+        <p class="mosaic-count" id="mosaic-count">0 scambi</p>
+        <p id="mosaic-feedback" class="feedback" role="status"></p>
+        <button type="button" id="mosaic-retry" hidden>Riprova la verifica</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="mosaic-win" class="game-result" aria-labelledby="mosaic-win-title" aria-describedby="mosaic-points">
+    <div class="game-result-top"><p class="eyebrow">Il tempio è pronto ✦</p><h2 id="mosaic-win-title">Mosaico completato!</h2></div>
+    <div class="game-result-body">
+      <p>Le tessere sono tutte al loro posto. Ora Poggio può accogliere i nuovi adepti.</p>
+      <p id="mosaic-points" class="feedback"></p>
+      <div class="game-result-actions">
+        <a class="game-result-primary" href="./index.html?puzzle=dic-10">Torna al calendario</a>
+        <form method="dialog"><button class="secondary" type="submit">Rivedi il mosaico</button></form>
+      </div>
+    </div>
+  </dialog>
+  <footer class="wrap mosaic-footer"><a href="./privacy.html">Come trattiamo i dati</a></footer>
+</body>
+</html>
