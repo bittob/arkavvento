@@ -1,4 +1,4 @@
-export const calendarDays = Object.freeze([1, 4, 7, 10, 13, 16, 19, 22, 25]);
+export const calendarDays = Object.freeze([1, 4, 7, 10, 13, 16, 19]);
 export const mazePuzzleId = 'dic-01';
 export const briscolaPuzzleId = 'dic-04';
 export const arkinatorPuzzleId = 'dic-07';

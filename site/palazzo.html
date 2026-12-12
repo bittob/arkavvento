@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.workers.dev http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+  <title>Puzzle del 13 dicembre · Arkavvento</title>
+  <link rel="icon" href="./assets/logo-arkavvento.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./game-result.css">
+  <link rel="stylesheet" href="./palazzo.css">
+  <script type="module" src="./palazzo-page.js"></script>
+</head>
+<body class="palace-page">
+  <header class="hero profile-hero"><div class="wrap">
+    <span class="tag">Puzzle 05 · 13 dicembre</span>
+    <h1 id="palace-title">Puzzle del 13 dicembre</h1>
+    <nav aria-label="Sezioni"><a href="./index.html">Calendario</a><a href="./classifica.html">Classifica</a><a href="./profilo.html">Profilo</a></nav>
+  </div></header>
+  <main class="wrap palace-main">
+    <p id="palace-status" role="status">Caricamento del prologo…</p>
+    <button id="palace-reload" type="button" hidden>Riprova</button>
+    <p id="palace-preview" class="palace-preview" hidden>Anteprima locale · senza punti</p>
+    <section id="palace-prologue" class="panel palace-card" aria-labelledby="palace-prologue-title" hidden>
+      <p class="eyebrow">Prologo</p><h2 id="palace-prologue-title"></h2>
+      <div class="palace-story">
+        <div class="palace-cast">
+          <figure class="maggi-photo"><span data-face="aut" aria-hidden="true">A</span><figcaption>Aut</figcaption></figure>
+          <figure class="maggi-photo" id="palace-partner-card"><span data-face="partner" aria-hidden="true"></span><figcaption id="palace-partner-name"></figcaption></figure>
+        </div>
+        <p id="palace-intro"></p>
+      </div>
+      <button id="palace-start" type="button"><span id="palace-start-label">Entra nel palazzo</span> <span aria-hidden="true">→</span></button>
+    </section>
+    <section id="palace-cinematic" class="panel palace-card" aria-labelledby="palace-scene-title" hidden>
+      <p class="eyebrow">La notte del colpo</p><h2 id="palace-scene-title" tabindex="-1">Davanti al palazzo</h2>
+      <div class="palace-exterior" aria-hidden="true">
+        <div class="palace-facade"><div class="palace-arch"></div></div>
+        <div class="palace-actor palace-arrival"><span class="palace-face" data-face="aut">A</span></div>
+        <div class="palace-actor palace-arrival palace-second"><span class="palace-face" data-face="partner"></span></div>
+      </div>
+      <p id="palace-scene-caption"></p>
+      <button id="palace-skip" class="secondary" type="button">Salta la scena</button>
+      <p id="palace-scene-feedback" class="feedback" role="status"></p>
+    </section>
+    <section id="palace-room" aria-labelledby="palace-room-title" hidden>
+      <div class="panel palace-objective">
+        <p class="eyebrow">Dentro il palazzo</p><h2 id="palace-room-title" tabindex="-1">Il salone</h2>
+        <p id="palace-goal" role="status">Avvicinati al tavolo ed esamina il biglietto.</p>
+      </div>
+      <div id="palace-map" class="palace-map" role="group" tabindex="0" aria-label="Salone con pareti N, E e S e un logo a ovest" aria-describedby="palace-controls-help">
+        <div id="palace-floor" class="palace-floor">
+          <div class="palace-wall palace-north" aria-hidden="true">N</div><div class="palace-wall palace-east" aria-hidden="true">E</div>
+          <div class="palace-wall palace-south" aria-hidden="true">S</div>
+          <div id="palace-table" class="palace-table" aria-hidden="true"><i></i></div>
+          <button id="palace-keys" class="palace-prop palace-keys" type="button" aria-label="Esamina le chiavi">
+            <svg viewBox="0 0 56 40" width="56" height="40" aria-hidden="true"><defs><path id="palace-key-shape" d="M0 5a5 5 0 1 1 3 4.6V25h4v-3H5v-2h3v-3H5V9.6A5 5 0 0 1 0 5Z" fill-rule="evenodd"/><circle id="palace-key-hole" cx="5" cy="5" r="1.7"/></defs><g transform="translate(13 7) rotate(19)"><use href="#palace-key-shape"/><use href="#palace-key-hole" class="palace-key-hole"/></g><g transform="translate(24 9) rotate(-5)"><use href="#palace-key-shape"/><use href="#palace-key-hole" class="palace-key-hole"/></g><g transform="translate(39 8) rotate(-18)"><use href="#palace-key-shape"/><use href="#palace-key-hole" class="palace-key-hole"/></g></svg>
+          </button>
+          <div id="palace-safe" class="palace-safe" aria-hidden="true" hidden><i></i></div>
+          <div id="palace-complice" class="palace-actor palace-complice" aria-hidden="true"><span class="palace-face" data-face="partner"></span><b id="palace-partner-tag"></b></div>
+          <div id="palace-aut" class="palace-actor" aria-hidden="true"><span class="palace-face" data-face="aut">A</span><b>Aut</b></div>
+        </div>
+        <button id="palace-logo" class="palace-prop palace-west" type="button" aria-label="Esamina il logo sulla parete ovest" aria-controls="palace-logo-message"><img src="./assets/logo-arkavvento.png" alt=""></button>
+        <p id="palace-logo-message" class="palace-logo-message" role="status"></p>
+      </div>
+      <p id="palace-discovery" class="palace-discovery" role="status"></p>
+      <div class="panel palace-controls">
+        <div class="palace-dpad" aria-label="Direzioni">
+          <button type="button" data-step="north" aria-label="Vai a nord">↑</button><button type="button" data-step="west" aria-label="Vai a ovest">←</button>
+          <button type="button" data-step="south" aria-label="Vai a sud">↓</button><button type="button" data-step="east" aria-label="Vai a est">→</button>
+        </div>
+        <div class="palace-interactions">
+          <button id="palace-interact" type="button" disabled>Esamina</button>
+          <p id="palace-controls-help">Usa le frecce o WASD per muoverti. Premi E o usa il pulsante per esaminare.</p>
+          <p id="palace-room-feedback" class="feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="palace-note" class="game-result" aria-labelledby="palace-note-title">
+    <div class="game-result-top"><p class="eyebrow">Sul tavolo</p><h2 id="palace-note-title">Il biglietto cifrato</h2></div>
+    <div class="game-result-body">
+      <p id="palace-note-signature" class="palace-note-signature"></p>
+      <p id="palace-note-code" class="palace-cipher"></p>
+      <details class="palace-hint"><summary>Mostra un suggerimento</summary><p id="palace-note-hint"></p></details>
+      <form id="palace-note-form">
+        <label for="palace-note-answer">Messaggio decifrato</label>
+        <input name="answer" id="palace-note-answer" maxlength="160" required autocomplete="off" spellcheck="false">
+        <button type="submit">Verifica il messaggio</button>
+        <p id="palace-note-feedback" class="feedback" role="status"></p>
+      </form>
+      <form method="dialog"><button type="submit" class="secondary">Torna al salone</button></form>
+    </div>
+  </dialog>
+  <dialog id="palace-dial" class="game-result palace-dial-dialog" aria-label="Cassaforte">
+    <div class="game-result-body">
+      <p>Ogni rotella gira di una tacca e trascina la successiva: dopo la III si torna alla I.</p>
+      <div id="palace-dials" class="palace-dials"></div>
+      <div class="game-result-actions">
+        <button id="palace-unlock" type="button">Prova ad aprire</button>
+        <button id="palace-reset-dial" type="button" class="secondary">Azzera</button>
+        <form method="dialog"><button type="submit" class="secondary">Torna al salone</button></form>
+      </div>
+      <p id="palace-dial-feedback" class="feedback" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="palace-win" class="game-result" aria-labelledby="palace-prize">
+    <div class="game-result-top"><p class="eyebrow">Colpo riuscito ✦</p></div>
+    <div class="game-result-body">
+      <article class="palace-paper">
+        <h2 id="palace-prize"></h2>
+        <ul id="palace-prize-entries"></ul>
+      </article>
+      <p id="palace-points" class="feedback"></p>
+      <div class="game-result-actions"><a class="game-result-primary" href="./index.html?puzzle=dic-13">Torna al calendario</a></div>
+    </div>
+  </dialog>
+  <footer class="wrap palace-footer"><a href="./privacy.html">Come trattiamo i dati</a></footer>
+</body>
+</html>

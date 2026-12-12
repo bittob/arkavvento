@@ -1,6 +1,5 @@
 import { $, api, getSession, message, putText, storeSession } from './client.js';
 import { calendarDays, formatCountdown, indexPublishedPuzzles, isPuzzleActive, selectPuzzle } from './calendar.js';
-import { isLocalDev } from './config.js';
 
 const date = new Intl.DateTimeFormat('it-IT', {
   day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome',
@@ -17,10 +16,6 @@ const tiles = calendarDays.map(day => {
 });
 let calendar;
 
-function localPrologue(puzzle) {
-  return isLocalDev && puzzle.preview && /^\.\/[a-z]+\.html$/.test(puzzle.previewPage) ? puzzle.previewPage : '';
-}
-
 function addPuzzle(puzzle) {
   const card = $('puzzle-card').content.firstElementChild.cloneNode(true);
   const form = card.querySelector('form');
@@ -30,8 +25,8 @@ function addPuzzle(puzzle) {
   const briscola = puzzle.kind === 'briscola';
   const arkinator = puzzle.kind === 'arkinator';
   const mosaic = puzzle.kind === 'mosaic';
-  const previewPage = localPrologue(puzzle);
-  form.hidden = maze || briscola || arkinator || mosaic || Boolean(previewPage);
+  const palace = puzzle.kind === 'palace';
+  form.hidden = maze || briscola || arkinator || mosaic || palace;
   const play = card.querySelector('.puzzle-play');
   play.hidden = !form.hidden;
   if (briscola) {
@@ -40,8 +35,8 @@ function addPuzzle(puzzle) {
   } else if (arkinator) {
     play.href = './arkinator.html';
     play.textContent = 'Leggi il prologo →';
-  } else if (mosaic || previewPage) {
-    play.href = mosaic ? './mosaico.html' : previewPage;
+  } else if (mosaic || palace) {
+    play.href = mosaic ? './mosaico.html' : './palazzo.html';
     play.textContent = 'Leggi il prologo →';
   }
   if (maze) {
@@ -114,7 +109,7 @@ function renderCalendar({ focus = false } = {}) {
     if (card.hidden) continue;
     const badge = card.querySelector('.badge');
     const deadline = puzzle.scoringUntil;
-    const practicePreview = (puzzle.kind === 'mosaic' && puzzle.preview) || Boolean(localPrologue(puzzle));
+    const practicePreview = (puzzle.kind === 'mosaic' || puzzle.kind === 'palace') && puzzle.preview;
     putText(badge, practicePreview ? 'Anteprima locale' : active ? `Fino a ${puzzle.points} punti base` : 'Allenamento');
     badge.classList.toggle('active', active && !practicePreview);
     const countdown = card.querySelector('.puzzle-countdown');
