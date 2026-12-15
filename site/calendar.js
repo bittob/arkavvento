@@ -4,7 +4,8 @@ export const briscolaPuzzleId = 'dic-04';
 export const arkinatorPuzzleId = 'dic-07';
 export const mosaicPuzzleId = 'dic-10';
 export const palacePuzzleId = 'dic-13';
-const nativeDays = new Map([[mazePuzzleId, 1], [briscolaPuzzleId, 4], [arkinatorPuzzleId, 7], [mosaicPuzzleId, 10], [palacePuzzleId, 13]]);
+export const studioPuzzleId = 'dic-16';
+const nativeDays = new Map([[mazePuzzleId, 1], [briscolaPuzzleId, 4], [arkinatorPuzzleId, 7], [mosaicPuzzleId, 10], [palacePuzzleId, 13], [studioPuzzleId, 16]]);
 const demoDays = new Map([['demo-stella', 1], ['demo-neve', 4]]);
 const romeDate = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'numeric', timeZone: 'Europe/Rome' });
 

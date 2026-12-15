@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: http://127.0.0.1:8787 https://arkavvento-api.arkavvento.workers.dev; connect-src http://127.0.0.1:8787 https://arkavvento-api.arkavvento.workers.dev; base-uri 'none'; form-action 'none'">
+  <title>Puzzle del 16 dicembre · Arkavvento</title>
+  <link rel="icon" href="./assets/logo-arkavvento.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./game-result.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio-page.js"></script>
+</head>
+<body class="study-page">
+  <header class="hero profile-hero"><div class="wrap">
+    <span class="tag">Puzzle 06 · 16 dicembre</span>
+    <h1 id="study-title">Puzzle del 16 dicembre</h1>
+    <nav aria-label="Sezioni"><a href="./index.html?puzzle=dic-16">Calendario</a><a href="./profilo.html">Profilo</a></nav>
+  </div></header>
+  <main class="wrap study-main">
+    <p id="study-status" class="feedback" role="status">Apertura del puzzle…</p>
+    <p id="study-preview" class="study-preview" hidden>Anteprima locale · senza punti</p>
+    <section id="studio" class="study-layout" aria-labelledby="studio-title" hidden>
+      <div class="panel study-intro">
+        <p id="study-setting" class="eyebrow"></p>
+        <h2 id="studio-title" tabindex="-1"></h2>
+        <p id="study-introduction"></p>
+        <p id="study-instructions"></p>
+        <p id="interview-progress" class="study-progress"></p>
+      </div>
+      <div class="study-exploration">
+        <div id="study-map" class="study-room" role="group" tabindex="0" aria-label="Lo studio, con il tuo Mii e sei sospetti" aria-describedby="study-controls-help">
+          <div class="study-north-wall">
+            <img class="study-wall-logo" src="./assets/logo-arkavvento.png" width="466" height="466" alt="Logo Arkanight">
+          </div>
+          <span class="study-door" aria-hidden="true"></span>
+          <button id="open-board" class="study-board-prop" type="button" aria-controls="board">Bacheca</button>
+          <div id="study-cast" class="study-cast" role="group" aria-label="I sei sospetti">
+            <div id="study-cutout" class="study-cutout">
+              <img id="study-cutout-image" width="296" height="520" alt="" hidden>
+            </div>
+            <div id="study-player" class="study-person study-player" aria-hidden="true">
+              <span class="study-figure"><span class="study-body"></span><span id="study-player-head" class="study-head">T</span></span>
+              <strong class="study-person-name">Tu</strong>
+            </div>
+          </div>
+        </div>
+        <div class="panel study-controls">
+          <div class="study-dpad" aria-label="Direzioni">
+            <button type="button" data-walk="north" aria-label="Vai a nord">↑</button><button type="button" data-walk="west" aria-label="Vai a ovest">←</button>
+            <button type="button" data-walk="south" aria-label="Vai a sud">↓</button><button type="button" data-walk="east" aria-label="Vai a est">→</button>
+          </div>
+          <div class="study-action">
+            <button id="study-talk" type="button" disabled>Parla</button>
+            <p id="study-nearby" role="status">Avvicinati a un sospetto.</p>
+            <p id="study-controls-help">Usa le frecce, WASD o la pulsantiera. Da vicino premi E, usa <b>Parla</b> o tocca il sospetto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="board" aria-labelledby="board-title" hidden>
+      <header class="study-case-header">
+        <div><p id="board-setting" class="eyebrow"></p><h2 id="board-title" tabindex="-1">Bacheca delle indagini</h2></div>
+        <button id="back-to-room" class="secondary" type="button">Torna ai sospetti</button>
+      </header>
+      <section class="panel study-evidence" aria-labelledby="facts-title">
+        <h3 id="facts-title">Le informazioni certe</h3>
+        <p id="study-context"></p>
+        <ul id="search-locations"></ul>
+        <p>Tutti e sei i sospetti vengono interrogati e rilasciano esattamente due dichiarazioni ciascuno.</p>
+        <ul id="facts"></ul>
+      </section>
+      <section class="study-hypotheses" aria-labelledby="hypotheses-title">
+        <h3 id="hypotheses-title">Le tue ipotesi</h3>
+        <p>Le dichiarazioni ascoltate finiscono in <strong>Dubbio</strong>. Puoi riclassificarle anche dopo averle spostate.</p>
+        <div id="study-columns" class="study-columns"></div>
+      </section>
+      <section class="panel study-verdict" aria-labelledby="verdict-title">
+        <h3 id="verdict-title">La tua ricostruzione</h3>
+        <form id="studio-answer">
+          <label><span id="study-question"></span><select name="culprit" required><option value="">Scegli un sospetto</option></select></label>
+          <label>Dove si trova Vittorio?<select name="location" required><option value="">Scegli un luogo</option></select></label>
+          <button type="submit">Verifica la ricostruzione</button>
+        </form>
+        <p id="theory-feedback" class="feedback" role="status"></p>
+      </section>
+    </section>
+  </main>
+  <dialog id="study-interview" class="game-result" aria-labelledby="interview-name">
+    <div class="game-result-top">
+      <p class="eyebrow">Interrogatorio</p>
+      <h2 id="interview-name"></h2>
+    </div>
+    <div class="game-result-body">
+      <div id="interview-portrait" class="study-dialog-portrait" aria-hidden="true"></div>
+      <ol id="interview-statements" class="study-statements"></ol>
+      <p class="study-interview-help">Puoi ritrovare entrambe le dichiarazioni sulla bacheca.</p>
+      <div class="game-result-actions">
+        <form method="dialog"><button type="submit" autofocus>Torna allo studio</button></form>
+        <button id="interview-board" class="secondary" type="button">Vai alla bacheca</button>
+      </div>
+    </div>
+  </dialog>
+  <footer class="wrap study-footer">
+    <p id="study-photo-credit" hidden></p>
+    <a href="./privacy.html">Come trattiamo i dati</a>
+  </footer>
+</body>
+</html>

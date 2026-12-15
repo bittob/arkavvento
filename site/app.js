@@ -26,7 +26,8 @@ function addPuzzle(puzzle) {
   const arkinator = puzzle.kind === 'arkinator';
   const mosaic = puzzle.kind === 'mosaic';
   const palace = puzzle.kind === 'palace';
-  form.hidden = maze || briscola || arkinator || mosaic || palace;
+  const studio = puzzle.kind === 'studio';
+  form.hidden = maze || briscola || arkinator || mosaic || palace || studio;
   const play = card.querySelector('.puzzle-play');
   play.hidden = !form.hidden;
   if (briscola) {
@@ -35,9 +36,9 @@ function addPuzzle(puzzle) {
   } else if (arkinator) {
     play.href = './arkinator.html';
     play.textContent = 'Leggi il prologo →';
-  } else if (mosaic || palace) {
-    play.href = mosaic ? './mosaico.html' : './palazzo.html';
-    play.textContent = 'Leggi il prologo →';
+  } else if (mosaic || palace || studio) {
+    play.href = mosaic ? './mosaico.html' : palace ? './palazzo.html' : './studio.html';
+    play.textContent = studio ? 'Entra nello studio →' : 'Leggi il prologo →';
   }
   if (maze) {
     const portrait = card.querySelector('.puzzle-portrait');
@@ -109,7 +110,7 @@ function renderCalendar({ focus = false } = {}) {
     if (card.hidden) continue;
     const badge = card.querySelector('.badge');
     const deadline = puzzle.scoringUntil;
-    const practicePreview = (puzzle.kind === 'mosaic' || puzzle.kind === 'palace') && puzzle.preview;
+    const practicePreview = (puzzle.kind === 'mosaic' || puzzle.kind === 'palace' || puzzle.kind === 'studio') && puzzle.preview;
     putText(badge, practicePreview ? 'Anteprima locale' : active ? `Fino a ${puzzle.points} punti base` : 'Allenamento');
     badge.classList.toggle('active', active && !practicePreview);
     const countdown = card.querySelector('.puzzle-countdown');
