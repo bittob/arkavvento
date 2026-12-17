@@ -1,4 +1,5 @@
 import { $, api, getSession, message, putText, storeSession } from './client.js';
+import { isLocalDev } from './config.js';
 import { calendarDays, formatCountdown, indexPublishedPuzzles, isPuzzleActive, selectPuzzle } from './calendar.js';
 
 const date = new Intl.DateTimeFormat('it-IT', {
@@ -15,6 +16,7 @@ const tiles = calendarDays.map(day => {
   return { day, link, locked, state: link.querySelector('.slot-status') };
 });
 let calendar;
+const localPreviews = isLocalDev ? import('./local-previews.js').then(({ puzzles }) => puzzles, () => []) : Promise.resolve([]);
 
 function addPuzzle(puzzle) {
   const card = $('puzzle-card').content.firstElementChild.cloneNode(true);
@@ -27,7 +29,8 @@ function addPuzzle(puzzle) {
   const mosaic = puzzle.kind === 'mosaic';
   const palace = puzzle.kind === 'palace';
   const studio = puzzle.kind === 'studio';
-  form.hidden = maze || briscola || arkinator || mosaic || palace || studio;
+  const hunt = puzzle.kind === 'hunt';
+  form.hidden = maze || briscola || arkinator || mosaic || palace || studio || hunt;
   const play = card.querySelector('.puzzle-play');
   play.hidden = !form.hidden;
   if (briscola) {
@@ -39,6 +42,9 @@ function addPuzzle(puzzle) {
   } else if (mosaic || palace || studio) {
     play.href = mosaic ? './mosaico.html' : palace ? './palazzo.html' : './studio.html';
     play.textContent = studio ? 'Entra nello studio →' : 'Leggi il prologo →';
+  } else if (hunt) {
+    play.href = './caccia.html';
+    play.textContent = 'Apri la caccia →';
   }
   if (maze) {
     const portrait = card.querySelector('.puzzle-portrait');
@@ -104,19 +110,19 @@ function renderCalendar({ focus = false } = {}) {
     } else link.removeAttribute('aria-current');
     const active = isPuzzleActive(puzzle, now);
     link.classList.toggle('in-progress', active);
-    putText(state, active ? 'In corso' : 'Già aperto');
+    putText(state, puzzle.kind === 'hunt' && puzzle.preview ? 'Anteprima locale' : active ? 'In corso' : 'Già aperto');
     const card = cards.get(puzzle.id);
     card.hidden = selected !== puzzle;
     if (card.hidden) continue;
     const badge = card.querySelector('.badge');
     const deadline = puzzle.scoringUntil;
-    const practicePreview = (puzzle.kind === 'mosaic' || puzzle.kind === 'palace' || puzzle.kind === 'studio') && puzzle.preview;
-    putText(badge, practicePreview ? 'Anteprima locale' : active ? `Fino a ${puzzle.points} punti base` : 'Allenamento');
+    const practicePreview = (puzzle.kind === 'mosaic' || puzzle.kind === 'palace' || puzzle.kind === 'studio' || puzzle.kind === 'hunt') && puzzle.preview;
+    putText(badge, practicePreview ? 'Anteprima locale' : puzzle.scoringPending ? 'Gioca senza punti' : active ? `Fino a ${puzzle.points} punti base` : 'Allenamento');
     badge.classList.toggle('active', active && !practicePreview);
     const countdown = card.querySelector('.puzzle-countdown');
     countdown.hidden = !active || practicePreview;
     if (!countdown.hidden) putText(countdown.querySelector('.countdown-value'), formatCountdown(deadline - now));
-    const note = practicePreview ? 'La prova non assegna punti.' : active
+    const note = practicePreview ? 'La prova non assegna punti.' : puzzle.scoringPending ? 'Per ora questo puzzle non assegna punti.' : active
       ? `Scadenza punti: ${date.format(deadline)}. Accedi per salvare il risultato.`
       : 'Puoi ancora giocare: la finestra per fare punti è chiusa.';
     putText(card.querySelector('.scoring-note'), note);
@@ -138,8 +144,12 @@ async function loadPuzzles() {
   if (loadingCalendar) return;
   loadingCalendar = true;
   try {
-    const data = await api('/puzzles');
-    const slots = indexPublishedPuzzles(data.puzzles);
+    const previews = await localPreviews;
+    const data = await api('/puzzles').catch(error => {
+      if (!previews.length || (calendar && !calendar.previewOnly)) throw error;
+      return { puzzles: [], nextOpensAt: null, serverTime: Date.now(), previewOnly: true };
+    });
+    const slots = indexPublishedPuzzles([...previews, ...data.puzzles]);
     calendar = { ...data, slots, receivedAt: performance.now() };
     scheduleReleaseCheck(data);
     const ids = new Set([...slots.values()].map(puzzle => puzzle.id));

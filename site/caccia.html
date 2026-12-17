@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: http://127.0.0.1:8787 https://arkavvento-api.arkavvento.workers.dev; connect-src 'self' http://127.0.0.1:8787 https://arkavvento-api.arkavvento.workers.dev; base-uri 'none'; form-action 'none'">
+  <title>Puzzle del 19 dicembre · Arkavvento</title>
+  <link rel="icon" href="./assets/logo-arkavvento.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./caccia.css">
+  <script type="module" src="./caccia-page.js"></script>
+</head>
+<body class="hunt-page">
+  <header class="hunt-header"><div class="wrap hunt-wrap">
+    <a class="hunt-brand" href="./index.html?puzzle=dic-19"><img src="./assets/logo-arkavvento.png" width="36" height="36" alt=""> Arkavvento</a>
+    <span>19 dicembre<span id="hunt-preview-label" hidden> · Anteprima locale</span></span>
+  </div></header>
+  <main class="wrap hunt-main">
+    <p id="hunt-status" class="panel feedback" role="status">Apertura del puzzle…</p>
+    <section id="hunt-intro" class="hunt-intro" hidden>
+      <div>
+        <p id="hunt-setting" class="hunt-kicker"></p>
+        <h1 id="hunt-title"></h1>
+        <p id="hunt-introduction"></p>
+        <p id="hunt-mission"></p>
+        <button id="hunt-start" type="button">Apri il fascicolo →</button>
+      </div>
+      <figure class="hunt-polaroid">
+        <img id="hunt-polaroid-image" class="hunt-polaroid-image" width="760" height="470" alt="">
+        <figcaption id="hunt-photo-caption"></figcaption>
+      </figure>
+    </section>
+    <section id="hunt-desk" hidden aria-labelledby="hunt-desk-title">
+      <header class="hunt-desk-head"><div><p class="hunt-kicker">Fascicolo 07 · Indagine</p><h2 id="hunt-desk-title" tabindex="-1">La scrivania</h2></div><p>Non serve cercare fuori dal gioco.</p></header>
+      <nav class="hunt-nav" aria-label="Sezioni del fascicolo">
+        <button type="button" data-panel="traccia" aria-pressed="true">Traccia iniziale</button>
+        <button type="button" data-panel="archivio" aria-pressed="false">Navigatore</button>
+        <button type="button" data-panel="bacheca" aria-pressed="false">Fonti salvate <span id="hunt-pin-count">0</span></button>
+        <button type="button" data-panel="verifica" aria-pressed="false">Rapporto finale</button>
+      </nav>
+      <div class="hunt-grid">
+        <div id="hunt-workspace" class="hunt-paper">
+          <section id="hunt-traccia" aria-labelledby="hunt-traccia-title">
+            <p class="hunt-kicker">Reperto 01 · File originale</p><h3 id="hunt-traccia-title"></h3>
+            <p id="hunt-photo-note"></p>
+            <img id="hunt-original" class="hunt-original" width="760" height="470" alt="">
+            <div class="hunt-file-actions"><button id="hunt-metadata" type="button" class="secondary" aria-expanded="false" aria-controls="hunt-file-data">Leggi i metadati</button><a id="hunt-original-link" download="angolo-dello-studio.svg">Scarica l’originale</a></div>
+            <div id="hunt-file-data" class="hunt-file-data" hidden></div>
+          </section>
+          <section id="hunt-archivio" aria-labelledby="hunt-archivio-title" hidden>
+            <p class="hunt-kicker">Mini-web di Arkanight</p><h3 id="hunt-archivio-title">Navigatore</h3>
+            <div class="hunt-tools" role="group" aria-label="Strumenti di ricerca">
+              <button type="button" data-tool="index" aria-pressed="true">Indice web</button><button type="button" data-tool="address" aria-pressed="false">Apri indirizzo</button><button type="button" data-tool="memory" aria-pressed="false">Memoria Web</button>
+            </div>
+            <form id="hunt-search">
+              <label for="hunt-query" id="hunt-query-label">Cerca nelle pagine indicizzate</label>
+              <div><input id="hunt-query" name="q" type="search" placeholder="Firma, titolo o termine" maxlength="120" required><button id="hunt-search-go" type="submit">Cerca</button></div>
+              <label id="hunt-filter-label">Restringi a un sito <select id="hunt-filter"><option value="">Tutti i siti</option></select></label>
+              <small id="hunt-search-help">L’indice non include le vecchie copie né tutto il testo delle pagine.</small>
+            </form>
+            <p id="hunt-search-status" class="feedback" role="status"></p>
+            <div id="hunt-results" class="hunt-results"></div>
+            <article id="hunt-source" class="hunt-source" aria-labelledby="hunt-source-title" hidden></article>
+          </section>
+          <section id="hunt-bacheca" aria-labelledby="hunt-bacheca-title" hidden>
+            <p class="hunt-kicker">Tavolo delle prove</p><h3 id="hunt-bacheca-title">Fonti salvate</h3>
+            <p>Salva quello che vuoi confrontare o allegare al rapporto. Puoi riaprire qui anche una copia archiviata.</p>
+            <div id="hunt-pins" class="hunt-results"></div>
+            <section id="hunt-compare" class="hunt-compare" aria-labelledby="hunt-compare-title" hidden>
+              <h4 id="hunt-compare-title">Confronta due fonti</h4>
+              <div class="hunt-compare-fields"><label>Fonte A<select id="hunt-compare-a"></select></label><label>Fonte B<select id="hunt-compare-b"></select></label></div>
+              <div id="hunt-compare-results" class="hunt-compare-results"></div>
+            </section>
+          </section>
+          <section id="hunt-verifica" aria-labelledby="hunt-verifica-title" hidden>
+            <p class="hunt-kicker">Rapporto finale</p><h3 id="hunt-verifica-title">Dove fermiamo il ritiro?</h3>
+            <p>Indica cassa, luogo e ora del ritiro. Allega solo le fonti che permettono di verificare le tre conclusioni.</p>
+            <form id="hunt-answer">
+              <label>Codice della cassa<input name="crate" required maxlength="24" placeholder="Codice sull’inventario"></label>
+              <label>Locale<select name="place" required><option value="">Scegli un locale</option></select></label>
+              <label>Ora del ritiro<input name="time" required placeholder="Es. 19:30" inputmode="numeric" maxlength="12"></label>
+              <fieldset class="hunt-attachments"><legend>Allegati del rapporto</legend><p>Servono due fonti per la cassa, tre per il luogo e tre per il ritiro. Le trovi qui dopo averle salvate nel Navigatore.</p><div id="hunt-attachments"></div></fieldset>
+              <button type="submit">Intercetta la cassa →</button>
+            </form>
+            <p id="hunt-verdict" class="feedback" role="status"></p>
+          </section>
+        </div>
+        <aside class="hunt-notebook" aria-labelledby="hunt-notes-title">
+          <p class="hunt-kicker">Solo per te</p><h3 id="hunt-notes-title">Appunti</h3>
+          <label for="hunt-notes">Segna qui i collegamenti.</label>
+          <textarea id="hunt-notes" rows="6" maxlength="1600" placeholder="I tuoi appunti…"></textarea>
+          <p>Restano in questo browser.</p>
+          <details id="hunt-hints"><summary>Un aiuto, se serve</summary></details>
+        </aside>
+      </div>
+    </section>
+    <section id="hunt-finale" class="hunt-finale" aria-label="Il corteo" hidden>
+      <div id="hunt-stage" class="hunt-stage" role="img" aria-label="Scena finale"><p id="hunt-stage-status" role="status">Preparazione della scena…</p></div>
+      <p id="hunt-points" class="feedback" role="status" hidden></p>
+      <div class="hunt-film-controls"><button id="hunt-replay" type="button" class="secondary" disabled>Rivedi la scena</button><button id="hunt-back" type="button" class="secondary">Torna al fascicolo</button></div>
+    </section>
+  </main>
+  <footer class="wrap hunt-footer">
+    <a href="./index.html?puzzle=dic-19">Calendario</a><a id="hunt-preview-final" href="./caccia.html?scena=finale" hidden>Anteprima del finale</a>
+    <p id="hunt-credit" hidden></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+.hunt-page { background: radial-gradient(ellipse at 92% 18%, #eee1d4, transparent 55%), #f5efe5; min-height: 100vh; }
+.hunt-header { background: #193832; color: #fff3e1; border-bottom: 4px solid #ce3936; }
+.hunt-wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-block: .66rem; }
+.hunt-wrap > span { text-align: right; font-size: .79rem; }
+.hunt-brand { display: inline-flex; gap: .48rem; align-items: center; color: #fff7ee; font-size: .95rem; font-weight: 720; text-decoration: none; }
+.hunt-brand img { width: 2rem; height: 2rem; }
+.hunt-main { padding-block: clamp(1.3rem, 3.8vw, 3rem); }
+.hunt-kicker { color: #892b37; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: .74rem; margin: 0 0 .45rem; }
+.hunt-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, .55fr); gap: 2rem; align-items: center; padding: clamp(1.15rem, 5vw, 3.6rem); background: #fffaf0; border: 1px solid #d5c6b5; border-top: 5px solid #96343c; border-radius: .55rem; box-shadow: 0 .55rem 2rem #4e322118; }
+.hunt-intro h1 { font-size: clamp(2.35rem, 6.9vw, 5.2rem); color: #203d34; }
+.hunt-intro h1 em { color: #a02b38; display: block; font-weight: 500; }
+.hunt-intro p:not(.hunt-kicker) { max-width: 46ch; }
+.hunt-polaroid { margin: 0 auto; width: min(100%, 16rem); transform: rotate(4deg); padding: .62rem .62rem .8rem; background: #fffdfa; border: 1px solid #dfd1c0; box-shadow: .1rem .7rem 1.2rem #54351f2b; }
+.hunt-polaroid-image { display: block; width: 100%; height: auto; }
+.hunt-polaroid figcaption { margin-top: .5rem; color: #503c2f; font: italic 1rem Georgia, serif; text-align: center; }
+.hunt-desk-head { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: end; justify-content: space-between; }
+.hunt-desk-head h2 { font-size: clamp(2rem,4vw,3rem); color: #203d34; }
+.hunt-desk-head > p { margin: 0; font-size: .86rem; color: #625448; }
+.hunt-nav { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: 1rem .6rem; }
+.hunt-nav button { background: #e7ded0; color: #3c332b; min-height: 2.75rem; border-color: #d3c3b0; }
+.hunt-nav button:hover { border-color: #83353e; }
+.hunt-nav [aria-pressed=true] { color: #fff5e3; background: #223f36; border-color: #223f36; }
+.hunt-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(13rem, .8fr); gap: .85rem; align-items: start; }
+.hunt-paper, .hunt-notebook { border: 1px solid #d8c8b7; border-radius: .5rem; background: #fffbf3; padding: clamp(.85rem, 3.1vw, 1.6rem); min-width: 0; }
+.hunt-paper h3, .hunt-notebook h3 { color: #203d34; }
+.hunt-paper p { max-width: 59ch; }
+.hunt-original { display: block; width: min(100%, 34rem); height: auto; border-radius: .28rem; }
+.hunt-file-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; margin-block: .62rem; }
+.hunt-file-actions a { color: #25553e; }
+.hunt-file-data { padding: .72rem; color: #303e35; background: #e9eee2; border: 1px solid #b9cbb8; border-radius: .3rem; }
+.hunt-file-data dl { display: grid; grid-template-columns: minmax(7rem,.5fr) minmax(0,1fr); gap: .16rem .6rem; margin: .55rem 0 0; font-size: .88rem; }
+.hunt-file-data dt { font-weight: 680; }
+.hunt-file-data dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
+.hunt-notebook { background: #fbf0d7; border-top: .23rem solid #b68b53; }
+.hunt-notebook label { display: block; margin: .35rem 0; }
+.hunt-notebook textarea { display: block; width: 100%; padding: .55rem; resize: vertical; font: inherit; background: #fffbf0; border: 1px solid #a68e70; border-radius: .3rem; }
+.hunt-notebook p:not(.hunt-kicker), .hunt-notebook details { font-size: .87rem; }
+.hunt-notebook summary { cursor: pointer; font-weight: 680; }
+.hunt-notebook details details { margin: .4rem 0 .15rem .5rem; border-inline-start: 1px solid #c6ad88; padding-inline-start: .45rem; }
+.hunt-tools { display: flex; flex-wrap: wrap; gap: .36rem; margin-block: .75rem; }
+.hunt-tools button { background: #f0e2d3; color: #54372e; border-color: #dbbea4; min-height: 2.6rem; font-size: .89rem; }
+.hunt-tools button:hover { border-color: #832e38; }
+.hunt-tools [aria-pressed=true] { background: #90363d; border-color: #90363d; color: #fff3e1; }
+#hunt-search > div { display: flex; gap: .35rem; }
+#hunt-search [type=search] { flex: 1 1 0; }
+.hunt-results { display: grid; gap: .37rem; }
+.hunt-result { width: 100%; text-align: left; background: #e8eee3; color: #254136; border-color: #c4d2c0; }
+.hunt-result:hover, .hunt-result:focus-visible { background: #dbe8d6; }
+.hunt-result small { display: block; }
+.hunt-source { margin-top: 1.2rem; padding: clamp(.65rem, 2.5vw, 1.1rem); border: 1px solid #d5c6b4; border-top: .24rem solid #426e53; background: #f9f2e4; border-radius: .35rem; }
+.hunt-source h4 { color: #263d33; margin: .2rem 0 .45rem; font: 700 clamp(1.34rem, 3vw, 1.85rem) Georgia, serif; }
+.hunt-source-address { background: #f2e4ce; border-color: #d3bfa4; font: .85rem ui-monospace, monospace; }
+.hunt-source p:not(.hunt-kicker), .hunt-compare-card p { margin: .5rem 0; }
+.hunt-source-note { margin-block: .65rem; padding: .5rem .7rem; border-inline-start: .22rem solid #a87c50; background: #ede3d2; color: #4a3e34; font-size: .9rem; }
+.hunt-source .hunt-source-note p, .hunt-compare-card .hunt-source-note p { margin-bottom: 0; }
+.hunt-source figure, .hunt-compare-card figure { margin: .55rem 0; }
+.hunt-photo { display: block; width: min(100%, 33rem); height: auto; border-radius: .25rem; }
+.hunt-source figcaption, .hunt-compare-card figcaption { color: #5b4c42; font-size: .84rem; }
+.hunt-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid #c9bca6; border-radius: .28rem; }
+.hunt-table-wrap table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.hunt-table-wrap td, .hunt-table-wrap th { padding: .38rem .48rem; vertical-align: top; text-align: left; }
+.hunt-table-wrap th { color: #fff7e6; background: #40594a; }
+.hunt-table-wrap td { border-top: 1px solid #d9cbb5; background: #fffbf6; }
+.hunt-table-wrap tr:nth-child(even) td { background: #f0e7d8; }
+.hunt-pin[aria-pressed=true] { background: #e5eee0; border-color: #9ab29a; }
+#hunt-pin-count { display: inline-block; font-size: .78rem; min-width: 1.28rem; margin-left: .1rem; padding-inline: .2rem; border: 1px solid currentColor; border-radius: 100vw; }
+.hunt-compare { padding-top: .5rem; margin-top: .9rem; border-top: 1px solid #d5c6b4; }
+.hunt-compare h4 { margin: .3rem 0 .55rem; }
+.hunt-compare-fields, .hunt-compare-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.hunt-compare-fields select { margin-top: .22rem; }
+.hunt-compare-card { min-width: 0; padding: .55rem; margin-top: .5rem; border: 1px solid #dac9b3; background: #f7eedf; border-radius: .28rem; }
+.hunt-compare-card small { display: block; }
+.hunt-attachments { min-width: 0; border: 1px solid #d1c5b0; border-radius: .35rem; padding: .65rem; }
+.hunt-attachments legend { padding-inline: .22rem; font-weight: 750; }
+.hunt-attachments p { margin: .25rem 0 .5rem; font-size: .88rem; }
+.hunt-attachment { display: flex; gap: .52rem; align-items: start; padding: .30rem .22rem; }
+.hunt-attachment + .hunt-attachment { border-top: 1px solid #e8dfd3; }
+.hunt-attachment input { flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; margin: .22rem 0 0; accent-color: #285843; }
+.hunt-footer { padding-block: .4rem 1.6rem; display: flex; gap: .35rem .85rem; flex-wrap: wrap; font-size: .82rem; }
+.hunt-footer a { color: #23513a; }
+.hunt-footer p { width: 100%; margin: 0; }
+.hunt-finale { width: min(100%, 58rem); margin-inline: auto; }
+.hunt-stage { position: relative; aspect-ratio: 1.48; display: grid; place-items: center; overflow: hidden; background: #221e2a; border: 1px solid #472d34; border-radius: .45rem; box-shadow: 0 .75rem 1.7rem #46312445; color: #f8ebd9; }
+.hunt-stage canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.hunt-film-controls { display: flex; flex-wrap: wrap; margin-top: .7rem; gap: .45rem; }
+@media (max-width: 670px) {
+  .hunt-intro { grid-template-columns: 1fr; gap: 1.25rem; }
+  .hunt-polaroid { width: min(75%, 12rem); }
+  .hunt-grid, .hunt-compare-results { grid-template-columns: 1fr; }
+  .hunt-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hunt-nav button { justify-self: stretch; padding-inline: .35rem; }
+  .hunt-stage { aspect-ratio: 1.27; }
+}
